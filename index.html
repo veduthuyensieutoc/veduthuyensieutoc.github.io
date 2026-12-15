@@ -37,8 +37,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 <div class="row"><label>Họ và tên<input id="customer" autocomplete="name" placeholder="Nguyễn Văn An" required minlength="2" maxlength="70"></label><label>Số điện thoại<input type="tel" id="phone" autocomplete="tel" placeholder="0912 345 678" maxlength="24" required></label></div>
 <div class="row price">Tổng dự kiến<b id="total"></b></div><button id="send" disabled>Gửi yêu cầu đặt vé →</button><p id="err" role="alert"></p><div class="hint">Giá mẫu · Chỉ nhập thông tin giả khi dùng bản thử.</div></form><div id="receipt" hidden></div></section></div></div>
 <section id="login" hidden><h2>Quản lý đặt vé</h2><form id="auth"><label id="passlabel">Mật khẩu quản lý<input id="pass" type="password" autocomplete="current-password"></label><button id="enter">Đăng nhập</button></form></section>
-<section id="desk" hidden><div class="row"><h2>Quản lý chuyến tàu</h2><a href="index.html">Thoát ↗</a></div><details><summary>Giờ chạy, giá vé và sức chứa mỗi ngày</summary><form id="edit"><select id="product"></select><div class="row"><label>Giờ chạy<input type="time" id="start" required></label><label>Số chỗ / phòng<input type="number" min="0" max="260" id="cap" required></label></div><div class="row"><label>Giá người lớn / phòng (đ)<input type="number" id="fare" min="1" required></label><label id="cl">Giá trẻ em (đ)<input type="number" id="kid" min="0" required></label></div><button>Lưu cấu hình</button></form></details>
-<div class="row"><label>Tìm đơn<input id="query" placeholder="Mã, tên hoặc điện thoại"></label><label>Ngày đi<input id="filter" type="date"></label><label>Trạng thái<select id="state"><option value="">Tất cả</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đã hủy</option></select></label></div><button class="sub" id="refresh">Làm mới danh sách</button><p id="stats"></p><div id="orders"></div></section></main>
+<section id="desk" hidden></section></main>
 <footer><div class="wrap"><a href="index.html" class="logo">L’Amour<small>CRUISE</small></a><a href="#journeys">Hành trình & phòng</a><a href="#gallery">Ảnh phối cảnh 3D</a><a href="admin.html">Quản lý ↗</a></div></footer>
 <dialog id="viewer"><button class="round close" aria-label="Đóng" onclick="$('viewer').close()">×</button><img id="big" alt=""><div class="row"><button class="round" aria-label="Ảnh trước" onclick="stepPic(-1)">←</button><span id="caption"></span><button class="round" aria-label="Ảnh sau" onclick="stepPic(1)">→</button></div></dialog>
 <style>#language{width:auto;max-width:145px;color:inherit;background:#0d303b;border:1px solid #fff8;padding:10px;margin:0;border-radius:5px;font-size:14px}#ride{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:25px;padding:24px 30px;border:1px solid #ded6c4;background:#fffdf8;border-radius:6px}#ride h3{font:25px Georgia;margin:0}#rideInfo,#originText{color:#627377;font-size:13px}#ride label{max-width:220px}#origin{margin:3px 0 0}#rideLink{background:#133d47;color:white}#talk{position:fixed;z-index:50;right:20px;bottom:22px;background:#0c4e53;box-shadow:0 6px 28px #001f3440;color:white;border:1px solid #fff7;border-radius:30px;width:auto;padding:14px 21px}#badge{color:#ffdb94}#chatBox{z-index:55;position:fixed;right:18px;bottom:18px;background:white;border-radius:18px;box-shadow:0 8px 65px #041c3350;overflow:hidden;display:flex;flex-direction:column;width:min(395px,94vw);height:min(600px,90dvh);color:#143943}#chatBox .head{background:#103b44;color:white;padding:14px 17px;display:flex;align-items:center;gap:10px;justify-content:space-between}#chatBox .head button{width:auto;background:transparent;padding:5px;font-size:23px;margin:0}#chatBox small{text-align:left;font:12px Arial;letter-spacing:0;color:#f2d391}#topic{margin:10px 14px;width:calc(100% - 28px);padding:9px}#messages{flex:1;overflow:auto;padding:14px;background:#f6f5ee;display:flex;flex-direction:column;gap:10px}#messages div{white-space:pre-wrap;overflow-wrap:anywhere;background:white;align-self:flex-start;padding:10px 14px;border-radius:12px;max-width:88%;font-size:15px}#messages .mine{align-self:flex-end;color:white;background:#16535a}#messages details{font-size:12px;color:#56686b}#messages summary{padding:4px 0}#chatBox form{display:flex;gap:7px;padding:12px}#chatBox form>*{margin:0}#chatBox form button{width:auto}#chatStatus{padding:4px 12px;font-size:12px;color:#93401c}.langSetting{padding:12px 0}.langSetting button{width:auto;margin:0}.langSetting select{max-width:210px;margin:0 10px}body:not(.admin) .bar nav{gap:18px}.card .rate{flex-wrap:wrap}.card .rate button{max-width:100%}.finder label{min-width:0}.finder .cta{white-space:normal}.book input,.book select{min-width:0}.hero h1{max-width:880px}#ride a{white-space:normal}#ride:target{outline:2px solid #b58a52}
@@ -100,6 +99,26 @@ function run(s,p,admin,id){
 </script><script>const API = "https://script.google.com/macros/s/AKfycbwthywVvHz3J9gNHWU21Bl-k1pA5l6ZR3GyduRl33NsXOyuV4bXkKducmmnT8RKe8QaYQ/exec"</script><script>
 
 const $=id=>document.getElementById(id),money=n=>n.toLocaleString('vi-VN')+' ₫',admin=location.pathname.endsWith('admin.html')||location.hash==='#admin'
+let sales={open:true,sample:true}
+const tagSource=new URLSearchParams(location.search).get('src')
+if(tagSource&&/^[a-zA-Z0-9_-]{1,40}$/.test(tagSource))sessionStorage.laSource=tagSource
+function showSales(c){
+ sales=c
+ const demo=$('demo')
+ demo.hidden=!c.sample&&!c.banner&&c.open
+ demo.textContent=[c.open?'':c.pause,c.banner,c.sample?T(32):''].filter(Boolean).join(' · ')
+ if(!c.open)demo.style.cssText='background:#fee8c5;color:#703f0a;padding:14px'
+ $('day').max=$('depart').max=c.days?new Date(Date.parse(todayVN())+86400000*c.days).toISOString().slice(0,10):''
+ $('adult').max=$('child').max=c.limit
+ document.querySelector('#booking .hint:last-child').textContent=!c.open?c.pause:T(16)+(c.sample?' · '+T(32):'')
+ let info=$('salesInfo')
+ if(!info){info=document.createElement('div');info.id='salesInfo';info.className='wrap';demo.after(info)}
+ info.replaceChildren()
+ info.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;text-align:center;overflow-wrap:anywhere'
+ for(let [title,url] of [[c.brand!== 'L’Amour Cruise'?c.brand:'',''],[c.port,''],[c.hotline?'☎ '+c.hotline:'','tel:'+c.hotline],[c.zalo?'Zalo ↗':'','https://zalo.me/'+c.zalo],...c.perks.map(v=>[v,''])]){
+ if(title){const item=document.createElement(url?'a':'span');item.textContent=title;if(url)item.href=url;info.append(item)}
+ }
+}
 let trips=[],data,key='',seq=0
 $('demo').hidden=admin&&!!API;if(API)$('demo').textContent=T(32)
 async function api(p){
@@ -131,18 +150,18 @@ async function load(){
  let n=++seq
  $('send').disabled=true
  try{
- let ts=await api({op:'availability',date:$('day').value})
+ let result=await api({op:'availability',date:$('day').value,withConfig:true});let ts=result.trips||result
  if(n!==seq)return
- trips=ts;options('trip',ts);calc();$('err').textContent='';$('send').disabled=false
+ if(result.config)showSales(result.config);trips=ts;options('trip',ts);calc();$('err').textContent=sales.open?'':sales.pause;$('send').disabled=!sales.open
  }catch(e){$('err').textContent=e.message}
 }
 if(!admin){
  $('day').min=todayVN();$('day').value=new Date(Date.now()+111600000).toISOString().slice(0,10)
- $('day').onchange=load;$('booking').oninput=calc;load()
+ $('day').onchange=load;$('booking').oninput=calc;window.addEventListener('DOMContentLoaded',load,{once:true})
  $('booking').onsubmit=async e=>{
  e.preventDefault();$('send').disabled=true;$('err').textContent='Đang ghi nhận…'
  try{
- let o=await api({op:'book',i:+$('trip').value,date:$('day').value,a:+$('adult').value,c:+$('child').value,rooms:+$('rooms').value,name:$('customer').value,phone:$('phone').value.replace(/[ ().-]/g,'')})
+ let o=await api({op:'book',source:sessionStorage.laSource||'Website',i:+$('trip').value,date:$('day').value,a:+$('adult').value,c:+$('child').value,rooms:+$('rooms').value,name:$('customer').value,phone:$('phone').value.replace(/[ ().-]/g,'')})
  remember(o.id);localStorage.laStarted="1";$('booking').hidden=true;$('receipt').hidden=false
  $('receipt').innerHTML='<h2>'+T(34)+'</h2><b></b><p></p><p>'+T(16)+'</p><button onclick="openChat()">'+T(21)+'</button><a class="cta" href="#ride">'+T(18)+' ↗</a><button class="sub" onclick="location.reload()">'+T(17)+'</button>'
  $('receipt').querySelector('b').textContent=o.id
@@ -159,45 +178,8 @@ if(!admin){
  }
 }else{
  $('guest').hidden=true;$('login').hidden=false;$('nav').href='index.html';$('nav').textContent='← Đặt vé'
- if(!API){$('passlabel').hidden=true;$('enter').textContent='Mở quản lý bản thử'}
+ 
 }
-function fields(){
- let i=+$('product').value,t=data.trips[i]
- $('fare').value=t.price;$('kid').value=t.child;$('cap').value=t.cap;$('start').value=t.time;$('cl').hidden=!!i
-}
-function render(){
- let list=data.orders.filter(o=>(!$('filter').value||o.date===$('filter').value)&&(!$('state').value||o.status===$('state').value)&&(o.name+o.phone+o.id).toLowerCase().includes($('query').value.trim().toLowerCase()))
- $('stats').textContent=list.length+' đơn · Tổng giá trị đã xác nhận '+money(list.reduce((n,o)=>n+(o.status==='Đã xác nhận'?o.total:0),0))
- $('orders').replaceChildren()
- for(let o of list){
- let el=document.createElement('article')
- el.innerHTML='<strong></strong><h3></h3><div></div><p></p>'
- el.children[0].textContent=o.id+' · '+o.status
- el.children[1].textContent=o.name
- const call=document.createElement('a');call.href='tel:'+o.phone;call.textContent='☎ '+o.phone;call.style.cssText='display:inline-block;font-size:19px;text-decoration:underline;white-space:nowrap';el.children[1].append(' · ',call)
- el.children[2].textContent=o.trip+' · '+o.date+' lúc '+o.time
- el.children[3].textContent=o.a+' người lớn, '+o.c+' trẻ em'+(o.i?' · '+o.qty+' phòng':'')+' · '+money(o.total)
- if(o.status!=='Đã hủy')for(let status of ['Đã xác nhận','Đã hủy']){
- if(o.status===status)continue
- let b=document.createElement('button');b.textContent=status==='Đã hủy'?'Hủy đơn':'Xác nhận';if(status==='Đã hủy')b.className='sub'
- b.onclick=()=>{if(confirm(b.textContent+' '+o.id+'?'))manage({op:'status',id:o.id,status})};el.append(b,' ')
- }
- $('orders').append(el)
- }
-}
-async function manage(p={op:'list'}){
- try{data=await api(p);$('login').hidden=true;$('desk').hidden=false;options('product',data.trips);fields();render();if(p.op==='save')alert('Đã lưu cấu hình')}
- catch(e){alert(e.message)}
-}
-if(admin){
- const focusOrder=new URLSearchParams(location.search).get('order')
- if(/^LA-[A-F0-9-]{12}$/.test(focusOrder||''))$('query').value=focusOrder
-}
-$('auth').onsubmit=e=>{e.preventDefault();key=$('pass').value;$('pass').value='';manage()}
-$('product').onchange=fields;$('refresh').onclick=()=>manage()
-for(let id of ['query','filter','state'])$(id).oninput=render
-$('edit').onsubmit=e=>{e.preventDefault();manage({op:'save',i:+$('product').value,time:$('start').value,price:+$('fare').value,child:+$('kid').value,cap:+$('cap').value})}
-
 </script>
 <script>
 const names={4:'Toàn cảnh du thuyền',6:'L’Amour lúc chạng vạng',7:'Boong tàu từ trên cao',10:'Không gian ngoài trời',14:'Sảnh đón khách',19:'Nhà hàng',26:'Oriental Type 1',32:'Oriental Type 2',35:'Royal Palace',40:'Bể sục ngoài trời',44:'Majestic',49:'Royal King',60:'Boong ngắm vịnh',69:'Phòng spa'}
@@ -356,12 +338,6 @@ function localize(){
  chatUI()
 }
 if(!admin)localize()
-else{
- let bar=el('div',null,'langSetting'),adminLang=choice('adminLang',localStorage.laAdminLang||'vi'),saveLang=el('button','Lưu ngôn ngữ Telegram')
- bar.append('Dịch tin khách sang ',adminLang,saveLang);$('desk').querySelector('details').before(bar)
- saveLang.onclick=async()=>{try{if(!API)throw Error('Bản thử chưa kết nối Telegram');await api({op:'adminLang',target:adminLang.value});localStorage.laAdminLang=adminLang.value;alert('Đã lưu')}catch(e){alert(e.message)}}
-}
-
 </script><style>
 #appEntry{display:inline-flex;align-items:center;gap:7px;width:auto;background:#0a2f3cb0;color:white;border:1px solid #ffffff80;border-radius:6px;padding:10px 14px;margin:0;font:600 14px/1.3 Arial;white-space:nowrap}
 #appEntry:hover{background:#194a53}#appEntry svg{width:18px;height:18px;flex:none}
@@ -449,4 +425,293 @@ else if(params.get('chat')==='1')openChat()
 })()
 </script>
 
-</body></html>
+<style>
+body.admin{--green:#075f51;--deep:#083e3a;--border:#dae5df;background:#f2f6f3;color:#123e3a;font:14px/1.5 system-ui,sans-serif}
+.admin #staffbar,.admin #demo,.admin #guest,.admin footer{display:none!important}
+.admin main{width:100%;max-width:none;padding:0;margin:0}
+.admin #login{width:min(92%,430px);margin:10vh auto;border-radius:18px;box-shadow:0 14px 55px #103d3210;padding:32px}
+.admin #login:before{content:'L’AMOUR  /  CRUISE';display:block;letter-spacing:3px;font-weight:700;color:#856436;font-size:11px;margin-bottom:24px}
+.admin #login h2{font:32px Georgia}
+.admin #desk{width:100%;background:none;border:none;padding:0;border-radius:0}
+.admin .shell{width:min(1220px,94%);margin:auto}
+.admin .mast{background:linear-gradient(110deg,#063936,#0a5949);color:white}
+.admin .mast .shell{padding:19px 0 0}
+.admin .brandline,.admin .flex,.admin .actions,.admin .filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin .brandline,.admin .between{justify-content:space-between}
+.admin .mark{display:flex;align-items:center;gap:13px}
+.admin .mark img{width:48px;height:48px;border:1px solid #ffffff40;border-radius:13px}
+.admin .mark b{font:25px Georgia;letter-spacing:.3px}
+.admin .mark span{display:block;font-size:12px;color:#bfdfd7;margin-top:2px}
+.admin button,.admin .btn{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:6px;width:auto;padding:10px 15px;margin:0;font:600 13px/1.35 system-ui;border-radius:8px;color:#114c45;background:white;border:1px solid #d4e1dc;white-space:normal}
+.admin button:hover,.admin .btn:hover{background:#e0f1eb;color:#0a5949}
+.admin button:disabled{opacity:.5;cursor:wait}
+.admin .primary,.admin #enter{background:var(--green);color:white;border-color:var(--green)}
+.admin .primary:hover,.admin #enter:hover{background:#07453d;color:white}
+.admin #enter{width:100%;padding:14px;margin:10px 0}
+.admin .danger{color:#a6332b;border-color:#efc7c4}
+.admin .mast .actions>*{background:#ffffff16;color:white;border:1px solid #ffffff22}
+.admin .mast .actions>*:hover{background:#ffffff35}
+.admin #menu{display:flex;gap:5px;overflow-x:auto;padding:0;margin-top:20px;scrollbar-width:thin}
+.admin #menu button{background:transparent;color:#dbf4ed;border:0;padding:13px 18px;border-radius:9px 9px 0 0;white-space:nowrap;font-size:14px}
+.admin #menu button[aria-current=true]{background:#f2f6f3;color:#07493e}
+.admin .count{background:#c55432;border-radius:20px;padding:1px 7px;color:white;font-size:11px}
+.admin #panel{padding:24px 0 78px}
+.admin .box,.admin .kpi{background:#fff;border:1px solid var(--border);border-radius:13px;padding:20px;margin:0 0 16px;box-shadow:0 3px 8px #14393003}
+.admin h2,.admin h3,.admin h4{font:700 18px/1.4 system-ui;margin:0 0 14px;color:#123d37;letter-spacing:0}
+.admin h2{font-size:23px}.admin h4{font-size:15px;margin-bottom:7px}
+.admin .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.admin .kpi{margin:0;padding:17px 18px;min-width:0}
+.admin .kpi b{display:block;font-size:clamp(19px,2.1vw,27px);font-variant-numeric:tabular-nums;letter-spacing:-.5px;overflow-wrap:anywhere}
+.admin .kpi:first-child{background:#0b594e;color:white;border-color:#0b594e}
+.admin .kpi span{font-size:13px;opacity:.82}
+.admin .muted,.admin p{color:#617671;font-size:13px;margin:6px 0 12px}
+.admin label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:120px;font-size:13px;color:#254f49}
+.admin input,.admin select,.admin textarea{font:14px system-ui;color:#173c37;background:white;padding:10px 12px;width:100%;min-width:0;margin:0;border-radius:8px;border:1px solid #cedfd8;box-sizing:border-box}
+.admin input[type=checkbox]{width:18px;height:18px;accent-color:#066a54}
+.admin .check{flex-direction:row;align-items:center;gap:8px}
+.admin .filters{margin:0 0 14px}.admin .filters>*{width:auto;max-width:100%}.admin .filters input[type=search]{flex:1;min-width:180px}
+.admin .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.admin .chips button{border-radius:24px;padding:8px 13px}
+.admin .chips .active{color:white;background:var(--green);border-color:var(--green)}
+.admin .ticket{margin:0 0 9px;display:grid;grid-template-columns:110px 1.3fr 1fr .8fr auto;align-items:center;gap:13px;border:1px solid var(--border);border-left:4px solid #238471;border-radius:11px;background:white;padding:15px 18px;overflow-wrap:anywhere}
+.admin .ticket.new{border-left-color:#e59a40}.admin .ticket.cancel{border-left-color:#bf6765}
+.admin .ticket b,.admin .group b{font-size:15px}
+.admin .ticket .big{font-size:20px}
+.admin .ticket span,.admin .group span{display:block;color:#617671;font-size:12px;margin-top:3px}
+.admin .ticket a{color:#006752;text-decoration:underline}
+.admin .ticket em{color:#0e5f4e;background:#e7f5ec;display:inline-block;font:600 12px system-ui;padding:4px 9px;border-radius:15px}
+.admin .ticket.new em{background:#fff1dc;color:#8a5309}.admin .ticket.cancel em{background:#ffedeb;color:#963731}
+.admin .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px;margin-bottom:15px}
+.admin .cols>.box{margin:0;min-width:0}
+.admin .scroller{overflow:auto}
+.admin table{width:100%;border-collapse:collapse;font-size:14px}
+.admin td,.admin th{padding:12px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+.admin th{background:#eef5f1;color:#335b51;white-space:nowrap;font-size:12px}
+.admin td input{min-width:100px}.admin td input[type=time]{min-width:120px}
+.admin #pop{display:revert;background:white;color:#143c38;width:min(600px,94vw);max-height:90dvh;border:0;border-radius:16px;padding:24px;box-shadow:0 16px 55px #031b2140}
+.admin #pop:not([open]){display:none}.admin #pop::backdrop{background:#03282391}
+.admin #pop .cols{grid-template-columns:1fr 1fr}
+.admin #pop .full{grid-column:1/-1}
+.admin #notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;padding:12px 20px;border-radius:12px;background:#103b37;color:white;width:max-content;max-width:92vw;box-shadow:0 8px 30px #0002}
+.admin #notice:empty,.admin #popError:empty{display:none}
+.admin #popError,.admin #loginError{color:#ae3824}
+.admin .empty{padding:48px 15px;text-align:center;color:#627b73}
+.admin .rank{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef3f0;overflow-wrap:anywhere}
+.admin .rank b{font-size:14px;color:#075846}
+.admin .chart{display:flex;align-items:end;gap:clamp(3px,.65vw,10px);min-width:100%;width:max-content;height:214px;padding:8px 0}
+.admin .barDay{min-width:28px;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#516a61}
+.admin .barDay i{display:block;min-height:2px;width:85%;max-width:52px;border-radius:5px 5px 0 0;background:#13816a}
+.admin .barDay b{font-size:12px}
+.admin #printCard{max-width:420px;margin:0 auto;text-align:center;background:#0b3941;color:#fff;padding:28px;border-radius:16px;overflow-wrap:anywhere}
+.admin #printCard h2{color:#f2d299;font:32px Georgia}.admin #printCard p{color:white;font-size:16px}
+.admin #qrPic{width:min(100%,275px);height:auto;image-rendering:pixelated;margin:14px auto;background:white}
+.admin .checkline{padding:12px 0}
+.admin #panel.busy{pointer-events:none;opacity:.66}
+@media(max-width:730px){
+.admin #menu{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:14px;padding-bottom:11px}
+.admin #menu button{border-radius:7px;font-size:12px;white-space:normal;padding:10px 4px;background:#ffffff10}
+.admin .mark b{font-size:21px}.admin .mark img{width:39px;height:39px}
+.admin .brandline .actions{gap:5px}.admin .mast .actions>*{font-size:12px;padding:8px 10px}
+.admin #panel{padding-top:15px}.admin .box{padding:14px}.admin .ticket{grid-template-columns:1fr 1.3fr;gap:10px;padding:13px}.admin .ticket>button{grid-column:1/-1}
+.admin .kpis{grid-template-columns:1fr 1fr;gap:8px}.admin .kpi{padding:12px}.admin .kpi b{font-size:20px}
+.admin .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.admin .chips button{font-size:12px;padding:8px 3px;border-radius:8px;white-space:normal;min-width:0}.admin .chips button:first-child{grid-column:1/-1}.admin .filters input[type=date]{min-width:143px}
+.admin .filters>*{flex:1;min-width:115px}.admin .filters input[type=search]{flex-basis:100%}
+.admin #pop{padding:17px}.admin #pop .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin #pop label{min-width:0}.admin input,.admin select{font-size:16px}
+}
+@media print{body.admin *{visibility:hidden}body.admin #printCard,body.admin #printCard *{visibility:visible}body.admin #printCard{position:absolute;inset:0 auto auto 0;width:100%;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<script>
+if(admin){
+/*! QR Code Generator for JavaScript · Copyright (c) 2009 Kazuhiko Arase · MIT license
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+}
+</script><script>
+if(admin)(()=>{
+ document.documentElement.lang='vi';document.title='L’Amour · Quản lý đặt vé'
+ const root='https://veduthuyensieutoc.github.io/',pages=['Đơn đặt vé','Xếp chuyến','Thống kê','Bảng giá','Cài đặt','Mã QR'],statuses=['Chờ xác nhận','Đã gọi','Đã xác nhận','Đã xếp','Hoàn thành','Đã hủy']
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const dateLabel=d=>d.split('-').reverse().join('/'),now=todayVN,shift=n=>new Date(Date.parse(now())+86400000*n).toISOString().slice(0,10),created=o=>new Date(Date.parse(o.created)+25200000).toISOString().slice(0,10)
+ const kpis=list=>'<div class="kpis">'+list.map(([a,b])=>'<div class="kpi"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join('')+'</div>'
+ const box=(title,inner)=>'<div class="box"><h3>'+esc(title)+'</h3>'+inner+'</div>',opts=(arr,v)=>arr.map((x,i)=>{let [id,label]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(id)+'" '+(String(id)===String(v)?'selected':'')+'>'+esc(label)+'</option>'}).join('')
+ const input=(label,id,v='',type='text',attrs='')=>'<label>'+esc(label)+'<input id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+attrs+'></label>'
+ const sel=(label,id,arr,v)=>'<label>'+esc(label)+'<select id="'+id+'">'+opts(arr,v)+'</select></label>'
+ const link=(href,title)=>'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(title)+' ↗</a>'
+ const num=id=>Number($(id).value),val=id=>$(id).value.trim(),empty=text=>'<div class="box empty">'+esc(text)+'</div>',active=o=>o.status!=='Đã hủy',people=o=>o.a+o.c,sum=(arr,f)=>arr.reduce((a,o)=>a+f(o),0)
+ let page=0,chip='Tất cả',q=new URLSearchParams(location.search).get('order')||'',date='',when='all',sort='created',assignRange='future',onlyOpen=false,period=30,axis='created',busy=false,dirty=false,timer,printed='',shown=[]
+ if(!/^LA-[A-F0-9-]{12}$/.test(q))q=''
+ $('login').insertAdjacentHTML('beforeend','<div id="loginError" role="alert"></div><a class="btn" href="index.html">← Trang đặt vé</a>')
+ $('pass').minLength=8;$('pass').required=true
+ $('desk').innerHTML='<div class="mast"><div class="shell"><div class="brandline"><div class="mark"><img src="lamour-192.png" alt=""><div><b id="deskTitle"></b><span id="sync"></span></div></div><div class="actions"><a class="btn" href="index.html?install=1" target="_blank" rel="noopener">Cài app</a><a class="btn" href="index.html" target="_blank" rel="noopener">Trang khách ↗</a><button id="reload">↻ Làm mới</button><button id="logout">Thoát</button></div></div><nav id="menu"></nav></div></div><div class="shell" id="panel"></div><div id="notice" role="status"></div><dialog id="pop"><form id="popForm"><div id="popInside"></div><p id="popError" role="alert"></p><div class="actions"><button class="primary" id="apply">Lưu</button><button id="dismiss" type="button">Đóng</button></div></form></dialog>'
+ const panel=$('panel')
+ function say(msg){clearTimeout(timer);$('notice').textContent=msg;timer=setTimeout(()=>$('notice').textContent='',5000)}
+ function leave(){if(busy)return false;return !dirty||confirm('Bỏ các thay đổi chưa lưu?')}
+ function exitDesk(){key='';data=null;location.replace('index.html#admin');location.reload()}
+ $('logout').onclick=()=>{if(leave())exitDesk()}
+ $('dismiss').onclick=()=>{if(!busy)$('pop').close()}
+ $('pop').oncancel=e=>{if(busy)e.preventDefault()}
+ $('auth').onsubmit=e=>{e.preventDefault();key=$('pass').value;$('pass').value='';syncDesk()}
+ $('reload').onclick=()=>{if(leave())syncDesk()}
+ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+ async function syncDesk(p={op:'list'},success=''){
+  if(busy)return
+  busy=true;panel.classList.add('busy');$('enter').disabled=$('apply').disabled=true;$('enter').textContent='Đang kiểm tra…';$('loginError').textContent='';$('popError').textContent=''
+  try{
+   const result=await api(p)
+   if(!result||!result.config)throw Error('Máy chủ chưa cập nhật. Vui lòng tải lại sau.')
+   if(p.op==='changeAccess'&&p.kind==='admin')key=p.secret
+   data=result;dirty=false;$('pop').close();$('popInside').replaceChildren();$('login').hidden=true;$('desk').hidden=false
+   if(p.op==='createStaff'){page=0;chip='Tất cả';q='';date='';when='all';sort='created'}
+   $('deskTitle').textContent=data.config.brand+' · Quản lý'
+   $('sync').textContent=(data.viewer?'Chỉ xem · ':'')+data.orders.length+' đơn · Cập nhật '+new Date().toLocaleTimeString('vi-VN')
+   paint();if(success)say(success)
+  }catch(e){let msg=e.message;if($('pop').open)$('popError').textContent=msg;else if($('desk').hidden){$('loginError').textContent=msg;key=''}else say(msg)}
+  finally{busy=false;panel.classList.remove('busy');$('enter').disabled=$('apply').disabled=false;$('enter').textContent='Đăng nhập'}
+ }
+ function popup(title,html,fn,action='Lưu thay đổi'){
+  $('popInside').oninput=null;$('popInside').innerHTML='<h2>'+esc(title)+'</h2>'+html;$('popError').textContent='';$('apply').hidden=!fn;$('apply').textContent=action
+  $('popForm').onsubmit=e=>{e.preventDefault();if(!busy&&fn)fn()}
+  $('pop').showModal()
+ }
+ function paint(){
+  const pending=data.orders.filter(o=>o.status===statuses[0]).length
+  $('menu').innerHTML=pages.map((t,i)=>data.viewer&&i===4?'':'<button data-page="'+i+'" aria-current="'+(page===i)+'">'+t+(i===0&&pending?' <span class="count">'+pending+'</span>':'')+'</button>').join('')
+  $('menu').onclick=e=>{let b=e.target.closest('button');if(b&&leave()){dirty=false;page=+b.dataset.page;paint()}}
+  panel.oninput=null;panel.onclick=null;panel.onchange=null
+  ;[ordersView,assignView,statsView,pricesView,settingsView,qrView][page]()
+ }
+ function ticket(o){
+ const extra=[o.ship,o.place].filter(Boolean).join(' · ')
+ return '<div class="ticket '+(o.status===statuses[0]?'new':!active(o)?'cancel':'')+'"><div><b class="big">'+esc(o.time)+'</b><span>'+dateLabel(o.date)+'</span></div><div><b>'+esc(o.trip)+'</b><span>'+esc(o.id)+' · '+people(o)+' khách'+(o.i?' · '+o.qty+' phòng':'')+'</span><span>'+esc(extra)+'</span></div><div><b>'+esc(o.name)+'</b><span><a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a> · <a href="https://zalo.me/'+esc(o.phone)+'" target="_blank" rel="noopener">Zalo</a></span></div><div><b>'+money(o.total)+'</b><span><em>'+esc(o.status)+'</em></span></div><button data-details="'+esc(o.id)+'">'+(data.viewer?'Chi tiết':page===1?'Xếp khách':'Xử lý')+' →</button></div>'
+ }
+ function actionRow(e){const b=e.target.closest('[data-details]');if(b)detail(data.orders.find(x=>x.id===b.dataset.details))}
+ function detail(o){
+  const closed=!active(o)||o.status==='Hoàn thành'||data.viewer
+  let info='<p>'+esc(o.id)+' · '+esc(o.trip)+' · '+dateLabel(o.date)+' · '+esc(o.time)+'</p><p>'+esc(o.name)+' · '+esc(o.phone)+' · '+o.a+' người lớn, '+o.c+' trẻ em'+(o.i?' · '+o.qty+' phòng':'')+' · '+money(o.total)+'</p><p>Đặt ngày '+dateLabel(created(o))+' · '+esc(o.source||'Website')+'</p>'
+  if(closed)return popup(o.status,info+'<p>'+esc([o.ship,o.place,o.note,o.reason].filter(Boolean).join(' · '))+'</p>')
+  popup('Xử lý đơn',info+'<div class="cols">'+sel('Trạng thái','statusEdit',statuses,page===1?'Đã xếp':o.status)+input('Tàu / mã chuyến','ship',o.ship||'','text','maxlength="70"')+input(o.i?'Số phòng':'Số ghế','place',o.place||'','text','placeholder="A01, A02" maxlength="80"')+input('Ghi chú nội bộ','note',o.note||'','text','maxlength="240"')+'<label id="reasonRow" class="full">Lý do hủy<input id="reason" maxlength="150"></label></div>',()=>{
+    let status=val('statusEdit')
+    if(status==='Đã hủy'&&!confirm('Hủy đơn '+o.id+' và hoàn lại chỗ?'))return
+    if(status==='Hoàn thành'&&!confirm('Kết thúc đơn '+o.id+'?'))return
+    syncDesk({op:'updateOrder',id:o.id,version:o.version||0,status,ship:val('ship'),place:val('place'),note:val('note'),reason:val('reason')},'Đã cập nhật '+o.id)
+  })
+  $('statusEdit').onchange=()=>{$('reasonRow').hidden=val('statusEdit')!=='Đã hủy';$('reason').required=!$('reasonRow').hidden}
+  $('statusEdit').onchange()
+ }
+ function newOrder(){
+  popup('Tạo đơn tại quầy','<div class="cols">'+input('Họ và tên','nName','','text','required minlength="2" maxlength="70"')+input('Di động Việt Nam','nPhone','','tel','required')+sel('Hành trình / phòng','nTrip',data.trips.map((t,i)=>[i,t.name]),0)+input('Ngày khởi hành','nDate',now(),'date','min="'+now()+'" required')+input('Người lớn','nA',1,'number','min="1" max="260" required')+input('Trẻ em','nC',0,'number','min="0" max="260" required')+input('Số phòng','nR',1,'number','min="1" max="260" required')+input('Ghi chú','nNote','','text','maxlength="240"')+'</div><p id="nTotal"></p><p>Đơn tại quầy giữ chỗ ngay, không tạo cuộc trò chuyện giả với khách.</p>',()=>syncDesk({op:'createStaff',i:num('nTrip'),date:val('nDate'),name:val('nName'),phone:val('nPhone'),a:num('nA'),c:num('nC'),rooms:num('nR'),note:val('nNote')},'Đã tạo đơn'),'Tạo đơn')
+  const calcNew=()=>{let i=num('nTrip'),t=data.trips[i];$('nR').parentElement.hidden=!i;$('nTotal').textContent=t.time+' · Còn '+left(data,i,val('nDate'))+(i?' phòng':' chỗ')+' · '+money(i?t.price*num('nR'):t.price*num('nA')+t.child*num('nC'))}
+  $('popInside').oninput=calcNew;calcNew()
+ }
+ function csv(rows){
+  const quote=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s)||/^0\d+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+  const lines=[['Mã đơn','Ngày đặt','Ngày đi','Giờ','Hành trình','Khách','Số điện thoại','Người lớn','Trẻ em','Phòng','Tàu','Ghế / phòng','Trạng thái','Tổng (VND)','Nguồn','Ghi chú','Lý do hủy'],...rows.map(o=>[o.id,created(o),o.date,o.time,o.trip,o.name,o.phone,o.a,o.c,o.i?o.qty:0,o.ship,o.place,o.status,o.total,o.source||'Website',o.note,o.reason])]
+  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Lamour-'+now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+ function ordersView(){
+  let list=data.orders
+  const pax=d=>sum(list.filter(o=>o.date===d&&active(o)),people)
+  panel.innerHTML=kpis([[list.filter(o=>o.status===statuses[0]).length,'Đơn chờ xác nhận'],[pax(now()),'Khách đi hôm nay'],[pax(shift(1)),'Khách đi ngày mai'],[list.filter(o=>created(o)===now()).length,'Đơn đặt hôm nay']])+
+   '<div class="chips" id="chipset"></div><div class="filters"><select id="range" aria-label="Khoảng ngày">'+opts([['all','Mọi ngày'],['future','Từ hôm nay'],['today','Hôm nay'],['tomorrow','Ngày mai']],when)+'</select><input id="exact" aria-label="Ngày đi" type="date" value="'+date+'"><select id="sortBy" aria-label="Sắp xếp">'+opts([['created','Mới đặt trước'],['date','Theo giờ đi'],['total','Giá cao trước']],sort)+'</select><input type="search" id="lookup" placeholder="Mã đơn, tên, điện thoại, tàu, phòng…" value="'+esc(q)+'">'+(data.viewer?'':'<button class="primary" id="newOrder">＋ Tạo đơn</button><button id="download">Xuất CSV</button>')+'</div><div id="resultCount" class="muted"></div><div id="tickets"></div>'
+  function refreshRows(){
+   let base=list.filter(o=>(date?o.date===date:when==='future'?o.date>=now():when==='today'?o.date===now():when==='tomorrow'?o.date===shift(1):true)&&[o.id,o.name,o.phone,o.ship,o.place,o.trip,o.note].join(' ').toLowerCase().includes(q.toLowerCase()))
+   let types=['Tất cả',...statuses];$('chipset').innerHTML=types.map((t,i)=>'<button data-i="'+i+'" class="'+(chip===t?'active':'')+'">'+t+' · '+(i?base.filter(o=>o.status===t).length:base.length)+'</button>').join('')
+   shown=base.filter(o=>chip==='Tất cả'||o.status===chip)
+   if(sort==='date')shown.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+   if(sort==='total')shown.sort((a,b)=>b.total-a.total)
+   $('tickets').innerHTML=shown.map(ticket).join('')||empty('Không có đơn phù hợp với bộ lọc.')
+   $('resultCount').textContent=shown.length+' đơn · '+sum(shown.filter(active),people)+' khách chưa hủy'
+   $('chipset').onclick=e=>{if(e.target.dataset.i!=null){chip=types[e.target.dataset.i];refreshRows()}}
+  }
+  $('range').onchange=()=>{when=val('range');date='';$('exact').value='';refreshRows()}
+  $('exact').onchange=()=>{date=val('exact');when='all';$('range').value='all';refreshRows()}
+  $('sortBy').onchange=()=>{sort=val('sortBy');refreshRows()}
+  $('lookup').oninput=()=>{q=val('lookup');refreshRows()}
+  if(!data.viewer){$('newOrder').onclick=newOrder;$('download').onclick=()=>csv(shown)}
+  $('tickets').onclick=actionRow;refreshRows()
+ }
+ function assignView(){
+  let allRows=data.orders.filter(o=>active(o)&&o.status!=='Hoàn thành'&&(assignRange==='all'||(assignRange==='future'?o.date>=now():o.date===shift(+assignRange))))
+  let groups=new Map()
+  for(let o of allRows){let k=o.date+' '+o.time+' '+o.i;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o)}
+  panel.innerHTML='<div class="filters"><select id="assignRange" aria-label="Ngày xếp chuyến">'+opts([['future','Từ hôm nay'],['0','Hôm nay'],['1','Ngày mai'],['all','Mọi ngày']],assignRange)+'</select><label class="check"><input type="checkbox" id="onlyOpen" '+(onlyOpen?'checked':'')+'> Chỉ đơn chưa xếp</label></div><p>Nhóm theo ngày, giờ và hạng vé. Chọn Xếp khách để ghi tàu, số ghế hoặc phòng.</p><div id="grouped"></div>'
+  let html=''
+  for(let [,rows] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
+   let o=rows[0],filtered=rows.filter(o=>!onlyOpen||o.status!=='Đã xếp');if(!filtered.length)continue
+   html+=box(dateLabel(o.date)+' · '+o.time+' · '+o.trip,'<p>'+sum(rows,people)+' khách · '+sum(rows,x=>x.qty)+(o.i?' phòng':' vé')+' · '+rows.filter(x=>x.status==='Đã xếp').length+'/'+rows.length+' đơn đã xếp · Còn '+left(data,o.i,o.date)+(o.i?' phòng':' chỗ')+' trong ngày</p>'+filtered.map(ticket).join(''))
+  }
+  $('grouped').innerHTML=html||empty('Chưa có khách cần xếp trong khoảng này.')
+  $('grouped').onclick=actionRow;$('assignRange').onchange=()=>{assignRange=val('assignRange');assignView()};$('onlyOpen').onchange=()=>{onlyOpen=$('onlyOpen').checked;assignView()}
+ }
+ function statsView(){
+  const day=o=>axis==='created'?created(o):o.date
+  const dates=Array.from({length:period},(_,i)=>shift(i-period+1)),rows=data.orders.filter(o=>dates.includes(day(o))),ok=rows.filter(active),done=rows.filter(o=>o.status==='Hoàn thành')
+  const bars=dates.map(d=>rows.filter(o=>day(o)===d).length),max=Math.max(1,...bars)
+  function rank(title,arr,fn,weight=()=>1){
+   let m=new Map();arr.forEach(o=>{let k=fn(o);m.set(k,(m.get(k)||0)+weight(o))})
+   return box(title,[...m].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,n])=>'<div class="rank"><span>'+esc(k)+'</span><b>'+n+'</b></div>').join('')||'<p>Chưa có dữ liệu</p>')
+  }
+  panel.innerHTML='<div class="filters"><select id="period" aria-label="Kỳ thống kê">'+opts([7,14,30,90].map(n=>[n,n+' ngày qua']),period)+'</select><select id="axis" aria-label="Mốc tính">'+opts([['created','Theo ngày đặt'],['depart','Theo ngày đi']],axis)+'</select></div>'+
+  kpis([[rows.length,'Tổng đơn'],[done.length,'Hoàn thành'],[rows.length-ok.length,'Đã hủy'],[sum(ok,people),'Số khách chưa hủy'],[money(sum(ok,o=>o.total)),'Giá trị chưa hủy'],[money(sum(done,o=>o.total)),'Giá trị hoàn thành']])+
+  box('Số đơn theo ngày','<p>'+dateLabel(dates[0])+' – '+dateLabel(now())+' · Giá trị đơn không phải số tiền đã thu.</p><div class="scroller"><div class="chart">'+bars.map((n,i)=>'<div class="barDay" title="'+dateLabel(dates[i])+': '+n+' đơn"><b>'+(n||'')+'</b><i style="height:'+Math.round(n/max*148)+'px"></i>'+dateLabel(dates[i]).slice(0,5)+'</div>').join('')+'</div></div>')+
+  '<div class="cols">'+rank('Khách theo hành trình',ok,o=>o.trip,people)+rank('Đơn theo nguồn / QR',rows,o=>o.source||'Website')+rank('Giờ khởi hành',ok,o=>o.time)+rank('Lý do hủy',rows.filter(o=>!active(o)),o=>o.reason||'Không ghi nhận')+'</div>'
+  $('period').onchange=()=>{period=num('period');statsView()};$('axis').onchange=()=>{axis=val('axis');statsView()}
+ }
+ function pricesView(){
+  const table='<div class="scroller"><table><thead><tr><th>Hành trình / hạng phòng</th><th>Khởi hành</th><th>Giá người lớn / phòng (đ)</th><th>Giá trẻ em (đ)</th><th>Sức chứa mỗi ngày</th></tr></thead><tbody>'+data.trips.map((t,i)=>'<tr><td><b>'+esc(t.name)+'</b><br>'+(i?'Phòng · 1–2 khách':'Vé theo người')+'</td>'+[['time','time'],['price','number'],['child','number'],['cap','number']].map(([k,type])=>'<td>'+(i&&k==='child'?'Theo phòng':'<input aria-label="'+esc(t.name+' '+k)+'" id="'+k+i+'" type="'+type+'" value="'+esc(t[k])+'" required '+(type==='number'?'min="'+(k==='price'?1:0)+'" max="'+(k==='cap'?260:1000000000)+'"':'')+(data.viewer?' disabled':'')+'>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+  panel.innerHTML='<form id="tariffs">'+box('Bảng giá và lịch chạy','<p>Đặt sức chứa bằng 0 để ngừng bán hạng vé chưa có đơn. Đơn đã tạo giữ nguyên giá và giờ đi.</p>'+table) +(data.viewer?'':'<button class="primary">Lưu bảng giá</button>')+'</form>'
+  $('tariffs').oninput=()=>dirty=true
+  $('tariffs').onsubmit=e=>{e.preventDefault();if(!data.viewer)syncDesk({op:'prices',trips:data.trips.map((t,i)=>({time:val('time'+i),price:num('price'+i),child:i?0:num('child0'),cap:num('cap'+i)}))},'Đã lưu bảng giá')}
+ }
+ function settingsView(){
+  const c=data.config
+  const f=(k,title,type='text',attrs='maxlength="180"')=>input(title,'cfg'+k,c[k],type,attrs)
+  const chk=(k,title)=>'<label class="check"><input type="checkbox" id="cfg'+k+'" '+(c[k]?'checked':'')+'>'+title+'</label>'
+  panel.innerHTML='<form id="preferences">'+box('Nhận đơn','<div class="flex checkline">'+chk('open','Đang nhận đơn trên website')+chk('sample','Hiển thị cảnh báo giá mẫu')+'</div><div class="cols">'+f('pause','Thông báo khi tạm ngừng','text','required maxlength="180"')+f('banner','Thông báo đầu trang khách')+'</div>')+
+  box('Thương hiệu và liên hệ','<div class="cols">'+f('brand','Tên thương hiệu','text','required maxlength="42"')+f('hotline','Hotline','tel','pattern="0[0-9]{9,10}"')+f('zalo','Số Zalo','tel','pattern="0[0-9]{9,10}"')+f('port','Bến đón / địa chỉ')+f('slogan','Khẩu hiệu trên poster QR')+'</div>')+
+  box('Quy định đặt chỗ','<div class="cols">'+f('days','Số ngày đặt trước tối đa','number','min="0" max="730" required')+f('lead','Đặt trước ít nhất (phút)','number','min="0" max="1440" required')+f('limit','Số khách tối đa / đơn','number','min="1" max="260" required')+'</div><p>Giá trị 0 ở hai mục thời gian nghĩa là không giới hạn. Tính theo giờ Việt Nam.</p>')+
+  box('Điểm nổi bật trên trang khách','<label>Mỗi dòng một tiện ích, tối đa 8 dòng<textarea rows="4" id="perks" maxlength="650">'+esc(c.perks.join('\n'))+'</textarea></label>')+
+  box('Kết nối Telegram','<p>Đích nhận · '+(data.telegram?'Nhóm Telegram':'Chat riêng')+'</p>'+sel('Dịch tin khách sang','targetLang',Object.entries(LANGS),data.adminLang))+
+  '<div class="actions"><button class="primary">Lưu cài đặt</button><button type="button" id="resetForm">Bỏ thay đổi</button></div></form><br>'+
+  box('Hệ thống','<div class="actions"><button id="testBot">Gửi thử Telegram</button>'+link(data.sheet,'Mở Google Sheets')+'<button id="password">Đổi mật khẩu</button><button id="viewer">Mật khẩu chỉ xem</button>'+(data.viewerSet?'<button class="danger" id="removeView">Tắt quyền chỉ xem</button>':'')+'</div><p>Quyền chỉ xem vẫn thấy thông tin liên hệ. Chỉ cấp cho nhân viên được phép xem dữ liệu khách.</p>')
+  $('preferences').oninput=()=>dirty=true
+  $('resetForm').onclick=()=>{dirty=false;settingsView()}
+  $('preferences').onsubmit=e=>{
+   e.preventDefault();let cfg={...c}
+   for(let k of ['brand','pause','banner','hotline','zalo','port','slogan'])cfg[k]=val('cfg'+k)
+   for(let k of ['days','lead','limit'])cfg[k]=num('cfg'+k)
+   for(let k of ['open','sample'])cfg[k]=$('cfg'+k).checked
+   cfg.perks=val('perks').split('\n').map(v=>v.trim()).filter(Boolean)
+   if(c.open&&!cfg.open&&!confirm('Tạm ngừng nhận đơn mới trên website?'))return
+   syncDesk({op:'settings',cfg,target:val('targetLang')},'Đã lưu cài đặt')
+  }
+  function password(kind){
+   if(dirty)return say('Hãy lưu cài đặt trước.')
+   popup(kind==='viewer'?'Mật khẩu chỉ xem':'Đổi mật khẩu quản lý',input('Mật khẩu mới · tối thiểu 8 ký tự','secret1','','password','autocomplete="new-password" minlength="8" required')+'<br>'+input('Nhập lại','secret2','','password','autocomplete="new-password" required')+'<br>',()=>{
+    if($('secret1').value!==$('secret2').value){$('popError').textContent='Mật khẩu chưa khớp';return}
+    syncDesk({op:'changeAccess',kind,secret:$('secret1').value},'Đã đổi mật khẩu')
+   })
+  }
+  $('password').onclick=()=>password('admin');$('viewer').onclick=()=>password('viewer')
+  if($('removeView'))$('removeView').onclick=()=>{if(leave()&&confirm('Vô hiệu hóa mật khẩu chỉ xem?'))syncDesk({op:'removeViewer'},'Đã tắt quyền chỉ xem')}
+  $('testBot').onclick=()=>{if(leave()&&confirm('Gửi một tin kiểm tra đến Telegram đang kết nối?'))syncDesk({op:'telegramTest'},'Đã gửi tin thử')}
+ }
+ function qrView(){
+  const c=data.config
+  panel.innerHTML='<div class="cols"><div>'+box('Mã QR và đường dẫn',input('Nguồn QR · ví dụ quầy lễ tân','channel',printed,'text','maxlength="40" placeholder="le-tan"')+'<br>'+input('Trang đặt vé','guestLink',root,'url','readonly')+'<div class="actions checkline"><button id="copyGuest">Sao chép</button>'+link(root,'Xem trang khách')+'</div>'+input('Trang quản lý nội bộ','adminLink',root+'admin.html','url','readonly')+'<div class="actions checkline"><button id="copyAdmin">Sao chép link quản lý</button></div><p>Mã nguồn chỉ gồm chữ không dấu, số, gạch ngang và gạch dưới. Dùng mã riêng cho từng kênh để xem trong Thống kê.</p>')+'<div class="actions"><button class="primary" id="printQr">In poster QR</button><button id="saveQr">Tải ảnh QR</button></div></div><div id="printCard"><h2>'+esc(c.brand)+'</h2><p>'+esc(c.slogan)+'</p><canvas width="840" height="840" id="qrPic"></canvas><p>Quét để đặt vé · Scan to book</p><p>'+esc([c.hotline,c.port].filter(Boolean).join(' · '))+'</p>veduthuyensieutoc.github.io</div></div>'
+  function update(){
+   printed=val('channel').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);$('channel').value=printed
+   let url=root+(printed?'?src='+printed:'');$('guestLink').value=url;qs('#panel a').href=url
+   const qr=qrcode(0,'M');qr.addData(url);qr.make()
+   let canvas=$('qrPic'),ctx=canvas.getContext('2d'),n=qr.getModuleCount(),scale=Math.floor(840/(n+8)),gap=Math.floor((840-n*scale)/2)
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,840,840);ctx.fillStyle='#082e36'
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))ctx.fillRect(gap+j*scale,gap+i*scale,scale,scale)
+  }
+  $('channel').oninput=update;update()
+  $('printQr').onclick=()=>window.print()
+  $('saveQr').onclick=()=>{let a=el('a');a.href=$('qrPic').toDataURL();a.download='Lamour-'+(printed||'QR')+'.png';a.click()}
+  for(let [button,field] of [['copyGuest','guestLink'],['copyAdmin','adminLink']])$(button).onclick=async()=>{try{await navigator.clipboard.writeText(val(field));say('Đã sao chép')}catch{$(field).select();say('Chọn Sao chép trên thiết bị')}}
+ }
+})()
+
+</script></body></html>
