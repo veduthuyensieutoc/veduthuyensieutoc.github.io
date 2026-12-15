@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs')
+const {seed,run,left}=new Function(fs.readFileSync('core.js','utf8')+';return {seed,run,left}')()
+const s={trips:seed(),orders:[]},p={op:'book',name:'Khách thử',phone:'0900000000',i:0,date:'2099-01-02',a:2,c:1,rooms:1}
+assert.throws(()=>run(s,{op:'list'},false))
+assert.equal(run(s,p,false,'A').total,2250000)
+assert.equal(left(s,0,p.date),257)
+assert.throws(()=>run(s,{...p,a:260},false))
+assert.throws(()=>run(s,{...p,i:1},false))
+assert.equal(run(s,{...p,i:1,c:0},false,'B').total,3500000)
+for(const status of ['Đã xác nhận','Đã hủy'])run(s,{op:'status',id:'A',status},true)
+assert.equal(left(s,0,p.date),260)
+console.log('OK')
