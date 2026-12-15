@@ -1,4 +1,15 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c3540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L’Amour">
+<link rel="apple-touch-icon" sizes="180x180" href="/lamour-180.png">
+<link rel="icon" type="image/png" href="/lamour-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();window.installEvent=event})
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{}))
+</script>
 <title>L’Amour Cruise | Du thuyền trên vịnh Hạ Long</title>
 <link rel="preload" as="image" href="la6.jpg"><link rel="stylesheet" href="style.css">
 <style>
@@ -351,4 +362,91 @@ else{
  saveLang.onclick=async()=>{try{if(!API)throw Error('Bản thử chưa kết nối Telegram');await api({op:'adminLang',target:adminLang.value});localStorage.laAdminLang=adminLang.value;alert('Đã lưu')}catch(e){alert(e.message)}}
 }
 
-</script></body></html>
+</script><style>
+#appEntry{display:inline-flex;align-items:center;gap:7px;width:auto;background:#0a2f3cb0;color:white;border:1px solid #ffffff80;border-radius:6px;padding:10px 14px;margin:0;font:600 14px/1.3 Arial;white-space:nowrap}
+#appEntry:hover{background:#194a53}#appEntry svg{width:18px;height:18px;flex:none}
+#installPanel{box-sizing:border-box;padding:0;border:0;border-radius:20px;background:#fffcf6;color:#113944;width:min(535px,94vw);max-height:92dvh;overflow:auto;box-shadow:0 30px 80px #04192350}
+#installPanel::backdrop{background:#041b28bf;backdrop-filter:blur(3px)}
+#installPanel .appHead{background:#0c3540;color:white;display:flex;align-items:center;padding:23px 24px;gap:14px}
+#installPanel .appHead img{width:60px;height:60px;border-radius:15px;border:1px solid #ffffff48;flex-shrink:0}
+#installPanel .appHead h2{font:26px/1.15 Georgia,serif;margin:0 0 5px;color:white;letter-spacing:0}
+#installPanel .appHead span{font:11px/1.5 Arial;color:#efcb90;letter-spacing:1.3px}
+#installPanel #dismissApp{align-self:start;font:26px Arial;margin:0 0 0 auto;background:none;width:32px;padding:0;color:white;flex:none}
+#installPanel .appBody{padding:21px 26px 25px}
+#installPanel .os{display:flex;gap:4px;padding:4px;border-radius:10px;background:#eeeae0}
+#installPanel button{margin:0;border-radius:7px;font-weight:600}
+#installPanel .os button{background:none;color:#42616a;flex:1;font-size:14px;padding:10px 4px}
+#installPanel .os [aria-pressed=true]{color:#123840;background:white;box-shadow:0 1px 5px #163a4020}
+#installPanel ol{list-style:none;counter-reset:app;display:grid;gap:13px;padding:0;margin:20px 0}
+#installPanel li{counter-increment:app;display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5}
+#installPanel li:before{content:counter(app);border-radius:50%;width:25px;height:25px;flex:none;text-align:center;background:#e0eee9;color:#154d49;font:600 13px/25px Arial}
+#installPanel p{font:14px/1.55 Arial;color:#4d676b;margin:0}
+#installPanel #appAction{background:#0f5155;padding:15px;color:white;margin:0 0 14px}
+#installPanel #copyApp{background:none;color:#8a5d2b;padding:10px 0;text-align:left;font-size:14px;width:auto}
+#appQr{display:flex;align-items:center;gap:20px;padding-bottom:17px}
+#installPanel #appQr img{width:126px;height:126px;flex:none;border:1px solid #e3dfd4;border-radius:8px}
+#installPanel #appQr strong{display:block;letter-spacing:0;font:normal 23px/1.25 Georgia;margin-bottom:7px}
+#installPanel #installedText{font-size:17px;color:#184e4e;margin-bottom:14px}
+#footerInstall{margin:0;background:none;width:auto;padding:0;font:14px Arial;color:white}
+#appEntry:focus-visible,#installPanel button:focus-visible{outline:3px solid #cba86c}
+@media(max-width:1250px){body:not(.admin) .bar nav{display:none}}
+@media(max-width:680px){.bar.wrap{width:94%;gap:6px}.bar .logo{font-size:23px;letter-spacing:0}.bar .logo small{font-size:8px;letter-spacing:3px}#appEntry{font-size:12px;gap:4px;padding:9px 7px}#language{width:30%;font-size:13px;padding:9px 4px}#installPanel .appHead{padding:18px}#installPanel .appBody{padding:17px 19px}#installPanel #appQr{display:none}#installPanel .appHead h2{font-size:22px}.bar .logo{flex:none}#installPanel .appHead img{width:49px;height:49px}}
+@media(max-width:360px){#appEntry svg{display:none}#appEntry{font-size:11px}.bar .logo{font-size:21px}}
+@media(display-mode:standalone){#appEntry,#footerInstall{display:none}#talk{bottom:calc(12px + env(safe-area-inset-bottom))}}
+</style>
+<dialog id="installPanel" aria-labelledby="installTitle">
+<div class="appHead"><img src="/lamour-192.png" alt=""><div><h2 id="installTitle">L’Amour Cruise</h2><span>HẠ LONG · VIỆT NAM</span></div><button id="dismissApp" type="button" aria-label="Close">×</button></div>
+<div class="appBody">
+<div id="appQr"><img src="/install-qr.png" alt="QR"><div><strong id="qrTitle"></strong><p>veduthuyensieutoc.github.io</p></div></div>
+<p id="installedText" hidden></p>
+<button id="appAction" hidden></button>
+<div class="os"><button id="osAndroid" aria-pressed="true">Android</button><button id="osApple" aria-pressed="false">iPhone / iPad</button></div>
+<ol id="installSteps"></ol>
+<p id="otherBrowser"></p><button id="copyApp"></button>
+<p id="copyInfo" role="status"></p>
+</div></dialog>
+<script>
+(()=>{
+if(admin)return
+const i18n={
+ vi:'Cài app|Quét mã để mở trên điện thoại|Mở trang này bằng Chrome.|Nhấn ⋮ bên phải thanh địa chỉ. Chọn “Thêm vào màn hình chính” hoặc “Cài đặt và tạo lối tắt”.|Chọn “Cài đặt ứng dụng” hoặc “Cài đặt”, rồi xác nhận.|Mở trang này bằng Safari.|Nhấn Chia sẻ (ô vuông có mũi tên đi lên). Nếu chưa thấy, hãy mở menu … rồi chọn Chia sẻ.|Chọn “Thêm vào MH chính”, bật “Mở dưới dạng ứng dụng web” nếu có, rồi nhấn “Thêm”.|Nếu đang xem trong Zalo, Telegram hoặc Facebook, hãy sao chép liên kết rồi mở trong Safari hoặc Chrome. Đặt vé và chat cần Internet.|Sao chép liên kết|Đã sao chép liên kết.|Cài L’Amour Cruise|Đã cài ứng dụng. Mở L’Amour từ màn hình chính.|Đóng',
+ en:'Install app|Scan to open on your phone|Open this page in Chrome.|Tap ⋮ beside the address bar, then Add to Home screen or Install and create shortcut.|Choose Install app or Install and confirm.|Open this page in Safari.|Tap Share (a square with an up arrow). If hidden, tap … then Share.|Choose Add to Home Screen, turn on Open as Web App if shown, then tap Add.|In Zalo, Telegram or Facebook, copy the link into Safari or Chrome. Booking and chat need internet access.|Copy link|Link copied.|Install L’Amour Cruise|Installed. Open L’Amour from your home screen.|Close',
+ zh:'安装应用|扫码在手机上打开|使用 Chrome 打开此页面。|轻触地址栏旁的 ⋮，选择“添加到主屏幕”或“安装和创建快捷方式”。|选择“安装应用”或“安装”，然后确认。|使用 Safari 打开此页面。|轻触分享（向上箭头）。如未显示，请先轻触 … 再选择分享。|选择“添加到主屏幕”，如有“作为网页 App 打开”请开启，然后轻触“添加”。|在聊天软件中请复制链接并用 Safari 或 Chrome 打开。预订和聊天需要联网。|复制链接|已复制链接。|安装 L’Amour Cruise|已安装。请从主屏幕打开 L’Amour。|关闭',
+ ko:'앱 설치|휴대폰으로 QR 코드 스캔|Chrome에서 이 페이지를 여세요.|주소 표시줄 옆 ⋮ 메뉴에서 홈 화면에 추가 또는 설치 및 바로가기 만들기를 선택하세요.|앱 설치 또는 설치를 누르고 확인하세요.|Safari에서 이 페이지를 여세요.|공유 버튼을 누르세요. 보이지 않으면 … 메뉴에서 공유를 선택하세요.|홈 화면에 추가를 선택하고 웹 앱으로 열기 옵션이 있다면 켠 후 추가를 누르세요.|메신저에서 링크를 복사하여 Safari 또는 Chrome으로 여세요. 예약 및 채팅에는 인터넷이 필요합니다.|링크 복사|링크 복사 완료|L’Amour Cruise 설치|설치 완료. 홈 화면에서 L’Amour를 여세요.|닫기',
+ ja:'アプリ追加|スマホでQRコードを読み取る|Chromeでこのページを開きます。|アドレスバー横の ⋮ から「ホーム画面に追加」またはインストールの項目を選びます。|「アプリをインストール」または「インストール」を選び、確定します。|Safariでこのページを開きます。|共有ボタンをタップします。見つからない場合は … から「共有」を選びます。|「ホーム画面に追加」を選び、「Webアプリとして開く」があればオンにして「追加」をタップします。|メッセージアプリではリンクをコピーし、SafariまたはChromeで開きます。予約とチャットには通信が必要です。|リンクをコピー|コピーしました。|L’Amour Cruiseを追加|追加しました。ホーム画面から開けます。|閉じる',
+ fr:'Installer|Scannez avec votre téléphone|Ouvrez la page dans Chrome.|Appuyez sur ⋮ puis Ajouter à l’écran d’accueil ou Installer et créer un raccourci.|Choisissez Installer l’application et confirmez.|Ouvrez la page dans Safari.|Touchez Partager, éventuellement dans le menu …|Choisissez Sur l’écran d’accueil, activez Ouvrir comme app web si proposé, puis Ajouter.|Depuis une messagerie, copiez le lien dans Safari ou Chrome. Réservation et chat nécessitent Internet.|Copier le lien|Lien copié.|Installer L’Amour Cruise|Installation terminée. Ouvrez L’Amour sur l’écran d’accueil.|Fermer',
+ de:'Installieren|Mit dem Handy scannen|Öffnen Sie diese Seite in Chrome.|Tippen Sie auf ⋮ und dann auf Zum Startbildschirm hinzufügen oder Installieren und Verknüpfung erstellen.|Wählen Sie App installieren und bestätigen Sie.|Öffnen Sie die Seite in Safari.|Tippen Sie auf Teilen, ggf. im Menü …|Wählen Sie Zum Home-Bildschirm, aktivieren Sie ggf. Als Web-App öffnen und tippen Sie auf Hinzufügen.|Kopieren Sie den Link aus dem Messenger in Safari oder Chrome. Buchung und Chat benötigen Internet.|Link kopieren|Link kopiert.|L’Amour Cruise installieren|Installiert. Öffnen Sie L’Amour auf dem Startbildschirm.|Schließen',
+ es:'Instalar|Escanea con el móvil|Abre esta página en Chrome.|Pulsa ⋮ y elige Añadir a la pantalla de inicio o Instalar y crear acceso directo.|Pulsa Instalar aplicación y confirma.|Abre esta página en Safari.|Pulsa Compartir, dentro del menú … si es necesario.|Elige Añadir a pantalla de inicio, activa Abrir como app web si aparece y pulsa Añadir.|Si usas una app de mensajería, copia el enlace en Safari o Chrome. Las reservas y el chat requieren internet.|Copiar enlace|Enlace copiado.|Instalar L’Amour Cruise|Instalada. Abre L’Amour desde la pantalla de inicio.|Cerrar',
+ ru:'Установить|Сканируйте код телефоном|Откройте страницу в Chrome.|Нажмите ⋮ и выберите «Добавить на главный экран» или «Установить и создать ярлык».|Выберите «Установить» и подтвердите.|Откройте страницу в Safari.|Нажмите «Поделиться», при необходимости откройте меню …|Выберите «На экран Домой», включите «Открывать как веб-приложение», если доступно, и нажмите «Добавить».|Из мессенджера скопируйте ссылку в Safari или Chrome. Для бронирования и чата нужен интернет.|Копировать ссылку|Ссылка скопирована.|Установить L’Amour Cruise|Установлено. Откройте L’Amour на главном экране.|Закрыть',
+ th:'ติดตั้งแอป|สแกนเพื่อเปิดบนมือถือ|เปิดหน้านี้ใน Chrome|แตะ ⋮ ข้างแถบที่อยู่ แล้วเลือกเพิ่มลงในหน้าจอหลักหรือติดตั้งและสร้างทางลัด|เลือกติดตั้งแอปแล้วกดยืนยัน|เปิดหน้านี้ใน Safari|แตะแชร์ หากไม่พบให้เลือก … แล้วแตะแชร์|เลือกเพิ่มไปยังหน้าจอโฮม เปิดตัวเลือกเว็บแอปถ้ามี แล้วแตะเพิ่ม|หากใช้แอปแชต ให้คัดลอกลิงก์ไปเปิดใน Safari หรือ Chrome การจองและแชตต้องใช้อินเทอร์เน็ต|คัดลอกลิงก์|คัดลอกแล้ว|ติดตั้ง L’Amour Cruise|ติดตั้งแล้ว เปิด L’Amour จากหน้าจอหลัก|ปิด'
+}
+const w=i18n[locale].split('|'),panel=$('installPanel'),action=$('appAction'),link='https://veduthuyensieutoc.github.io/'
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+let apple=ios
+const entry=el('button');entry.id='appEntry';entry.type='button';entry.setAttribute('aria-haspopup','dialog')
+entry.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'
+entry.append(document.createTextNode(w[0]));$('language').before(entry)
+const foot=el('button',w[0]);foot.id='footerInstall';qs('footer .wrap').append(foot)
+$('qrTitle').textContent=w[1];$('otherBrowser').textContent=w[8];$('copyApp').textContent=w[9]+' ↗';action.textContent=w[11];$('dismissApp').setAttribute('aria-label',w[13])
+function platform(isApple){
+ apple=isApple
+ $('osAndroid').setAttribute('aria-pressed',!apple);$('osApple').setAttribute('aria-pressed',apple)
+ $('installSteps').replaceChildren(...w.slice(apple?5:2,apple?8:5).map(t=>el('li',t)))
+ action.hidden=apple||!window.installEvent
+}
+$('osApple').onclick=()=>platform(true);$('osAndroid').onclick=()=>platform(false)
+function guide(){platform(ios);$('copyInfo').textContent='';if(!panel.open)panel.showModal()}
+entry.onclick=foot.onclick=guide
+$('dismissApp').onclick=()=>panel.close()
+$('copyApp').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('copyInfo').textContent=w[10]}catch{$('copyInfo').textContent=link}}
+window.addEventListener('beforeinstallprompt',()=>{if(!apple)action.hidden=false})
+action.onclick=async()=>{const event=window.installEvent;if(!event)return;window.installEvent=null;action.hidden=true;try{await event.prompt();await event.userChoice}catch{platform(false)}}
+window.addEventListener('appinstalled',()=>{window.installEvent=null;entry.hidden=foot.hidden=action.hidden=true;$('installedText').hidden=false;$('installedText').textContent=w[12]})
+if(navigator.standalone)entry.hidden=foot.hidden=true
+const params=new URLSearchParams(location.search)
+if(params.get('install')==='1')guide()
+else if(params.get('chat')==='1')openChat()
+})()
+</script>
+
+</body></html>
