@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "L’Amour Cruise – Vé du thuyền Hạ Long",
+  "short_name": "L’Amour",
+  "description": "Đặt vé du thuyền Hạ Long, chọn phòng và trò chuyện với nhà tàu.",
+  "lang": "vi",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0c3540",
+  "background_color": "#faf8f3",
+  "icons": [
+    {
+      "src": "/lamour-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lamour-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Đặt vé tàu",
+      "url": "/#reserve"
+    },
+    {
+      "name": "Đặt xe ghép",
+      "url": "/#ride"
+    },
+    {
+      "name": "Chat với nhà tàu",
+      "url": "/?chat=1"
+    }
+  ]
+}
