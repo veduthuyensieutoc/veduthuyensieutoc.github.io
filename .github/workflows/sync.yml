@@ -1,0 +1,25 @@
+name: Copy public L'Amour website
+on:
+  push:
+    paths: ['.github/workflows/sync.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy only published browser assets
+        run: |
+          set -eu
+          for file in index.html admin.html app.js config.js core.js style.css bay1.jpg; do
+            curl --fail --silent --show-error --retry 3 "https://congthongtinbds.github.io/lamour-cruise/$file" -o "$file"
+            test -s "$file"
+            git add -- "$file"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish booking and administration pages'
+          git push origin HEAD:main
