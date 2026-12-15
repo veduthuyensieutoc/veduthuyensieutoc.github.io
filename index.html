@@ -17,9 +17,45 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 @media(max-width:920px){.bar nav{gap:17px}.finder{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.feature,.book{grid-template-columns:1fr}.feature{gap:28px}.title{display:block}.title p{margin-top:12px}.bookphoto{min-height:300px}.block{padding:54px 0}.headline{bottom:112px}.bar nav a:last-child{display:none}}
 @media(max-width:680px){.hero{height:565px}.hero>img{object-position:48% center}.bar{height:77px}.logo{font-size:27px}.bar nav{display:none}.cta{padding:13px 16px;gap:12px}.headline{bottom:80px;display:block}.hero h1{font-size:44px;letter-spacing:-1px}.controls{margin-top:19px}.round{width:39px;height:39px}.finder{margin-top:-46px;padding:21px;gap:13px}.finder label:first-child,.finder button{grid-column:span 2}.finder label{border:0;padding:0}.finder input,.finder select{font-size:14px}.finder button{padding:15px}.cards{grid-template-columns:1fr}.block{padding:38px 0}.dark{padding:44px 0}.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:130px}.mosaic button:first-child{grid-column:span 2;grid-row:span 2}.bookphoto{min-height:215px}.book section{padding:20px}.book h2{font-size:30px}.book .row{gap:5px}.book label{min-width:100px}.book input{padding:11px 7px}.title h2,.dark h2{font-size:34px}.card h3{font-size:26px}dialog img{height:60vh}dialog .row{flex-wrap:nowrap;font-size:12px}dialog button{flex-shrink:0}footer .wrap{flex-direction:column;align-items:start}.ey{font-size:10px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style><style>
+.seatBox{margin:14px 0;color:#153c42;font:14px/1.5 Arial;text-align:left}
+.seatBox summary{cursor:pointer;font-weight:bold;padding:10px 0}
+.seatGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));padding:10px;gap:6px;background:#f1f6f5;border:1px solid #dce9e6;border-radius:12px;max-height:290px;overflow:auto}
+.seatGrid .seat,.admin .seatGrid button.seat{box-sizing:border-box;display:grid;place-items:center;min-width:0;width:100%;padding:0;margin:0;height:36px;border:1px solid #85bfac;border-bottom-width:4px;background:#e2f6ed;color:#10573f;border-radius:8px;font:600 13px Arial;opacity:1}
+.seatGrid .seat.taken,.admin .seatGrid button.seat.taken{background:#ffe4df;color:#932e29;border-color:#e8a399;cursor:default;text-decoration:line-through}
+.admin .seatGrid button.seat.chosen{background:#0b5467;color:white;border-color:#092f42}
+.seatGrid.deckGrid{display:block;max-height:380px;container-type:inline-size}
+.deckGrid>strong{display:block;font-size:12px;margin:5px 0 9px}
+.tableLine{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4%;margin:7px 0}
+.tableLine:nth-child(3){margin-bottom:19px}
+.seatTable{display:grid;grid-template-columns:1fr 1fr;gap:2px;min-width:0}
+.seatTable small{grid-column:1/3;grid-row:2;text-align:center;font:600 10px/15px Arial;background:#e6d6b8;color:#5c482a;border-radius:4px}
+.seatGrid .seatTable .seat,.admin .seatGrid .seatTable button.seat{height:29px;font-size:clamp(10px,3.5cqw,13px);border-radius:5px}
+.restSeats{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:6px}
+.seatKey{margin:4px 0 9px;font-size:13px;display:flex;flex-wrap:wrap;gap:5px 14px}
+.seatKey b{color:#096946}.seatKey b:nth-child(2),.sold{color:#ac3834}
+#booking .seatBox{grid-column:1/-1}#booking .seatBox[open]{margin-bottom:20px}
 </style></head><body>
 <header id="staffbar"><a href="index.html">L’Amour Cruise</a><a id="nav" href="index.html">Đặt vé</a></header>
 <main><div id="guest">
+<style>
+#contactBar{background:#092e37;color:#fff;font:600 14px/1.4 Arial,sans-serif}
+#contactBar .wrap,.contactRight{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#contactBar .wrap{padding:7px 0;row-gap:5px}
+#noticeTop{flex:1 1 230px;overflow-wrap:anywhere;font-weight:400}
+.contactRight{margin-left:auto;gap:16px}
+#contactBar a{color:white;text-decoration:none;white-space:nowrap;padding:5px 0}
+#contactBar #callTop{color:#ffdda3;font-size:17px;letter-spacing:.4px}
+#contactBar a:hover{text-decoration:underline}
+#contactBar [hidden],#guest [hidden]{display:none!important}
+#guest .customName{max-width:30%;font:600 clamp(15px,2vw,26px)/1.1 Georgia;overflow-wrap:anywhere}
+#salesInfo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;overflow-wrap:anywhere;margin-top:18px}
+#salesInfo:empty{display:none}
+#salesInfo span{border-bottom:1px solid #bc955c;padding:5px 0}
+#bookingRules{font-size:13px;overflow-wrap:anywhere;margin:10px 0}
+#preferences>.actions{position:sticky;bottom:0;z-index:3;background:white;padding:10px;border-top:1px solid #dce8e4}
+@media(max-width:600px){#contactBar .wrap{width:94%}.contactRight{order:-1}#noticeTop{font-size:13px;flex-basis:100%}#guest .bar .customName{font-size:14px}}
+</style><div id="contactBar"  hidden><div class="wrap"><span id="noticeTop" hidden></span><div class="contactRight"><a id="zaloTop" target="_blank" rel="noopener" hidden>Zalo ↗</a><a id="callTop" hidden></a></div></div></div>
 <div class="hero"><img src="la6.jpg" id="heroImg" fetchpriority="high" alt="Phối cảnh du thuyền L’Amour trên vịnh lúc chạng vạng">
 <div class="bar wrap"><a class="logo" href="index.html">L’Amour<small>CRUISE</small></a><nav><a href="#journeys">Hành trình & phòng</a><a href="#life">Trải nghiệm</a><a href="#gallery">Thư viện ảnh</a></nav><a class="cta" href="#reserve">Đặt vé ngay <span>↗</span></a></div>
 <div class="headline"><div><div class="ey">VỊNH HẠ LONG &nbsp; · &nbsp; VIỆT NAM</div><h1 id="slogan">Hạ Long<br><i>từ boong tàu L’Amour</i></h1></div><div class="controls"><span id="counter">01 / 03</span><button class="round" aria-label="Ảnh bìa trước" onclick="slide(-1)">←</button><button class="round" aria-label="Ảnh bìa tiếp theo" onclick="slide(1)">→</button></div></div></div>
@@ -66,14 +102,25 @@ function seed(){
 }
 function todayVN(){return new Date(Date.now()+25200000).toISOString().slice(0,10)}
 function check(ok,msg){if(!ok)throw Error(msg)}
-function left(s,i,date){return s.trips[i].cap-s.orders.filter(o=>o.i===i&&o.date===date&&o.status!=='Đã hủy').reduce((n,o)=>n+o.qty,0)}
+function seatNums(place){return String(place||'').split(',').filter(x=>x.trim()).map(x=>/^[aApP]?\d+$/.test(x.trim())?Number(x.trim().replace(/^[aApP]/,'')):0)}
+function occupancy(s,i,date,skip){
+ const cap=s.trips[i].cap,used=new Set()
+ let count=0
+ for(const o of s.orders){
+  if((skip&&o.id===skip)||o.i!==i||o.date!==date||!['Đã xếp','Hoàn thành'].includes(o.status))continue
+  count+=o.qty
+  for(const n of seatNums(o.place).slice(0,o.qty))if(n>0&&n<=cap)used.add(n)
+ }
+ return {used:[...used],unmapped:count-used.size,left:Math.max(0,cap-count)}
+}
+function left(s,i,date){return occupancy(s,i,date).left}
 function run(s,p,admin,id){
  let {i,date,a,c,rooms,name,phone}=p
  if(typeof phone==='string')phone=phone.replace(/[ ().-]/g,'').replace(/^\+84/,'0')
  let t=s.trips[i]
  if(p.op==='availability'||p.op==='book'){
  check(/^\d{4}-\d\d-\d\d$/.test(date)&&date>=todayVN()&&new Date(date).toISOString().slice(0,10)===date,'Ngày đi không hợp lệ')
- let trips=s.trips.map((v,k)=>({...v,left:left(s,k,date)}))
+ let trips=s.trips.map((v,k)=>({...v,...occupancy(s,k,date)}))
  if(p.op==='availability')return trips
  check(Number.isInteger(i)&&t&&[a,c,rooms].every(n=>Number.isInteger(n)&&n>=0&&n<=260)&&a>0,'Kiểm tra số khách')
  check(!i||(rooms>0&&a>=rooms&&a+c<=rooms*2),'Mỗi phòng cần ít nhất 1 người lớn và tối đa 2 khách')
@@ -86,7 +133,7 @@ function run(s,p,admin,id){
  check(admin,'Mật khẩu không đúng')
  if(p.op==='save'){
  check(Number.isInteger(i)&&t&&[p.price,p.child,p.cap].every(n=>Number.isInteger(n)&&n>=0&&n<=1e9)&&p.price>0&&p.cap<=260&&/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time),'Kiểm tra giá, giờ và sức chứa')
- check(!s.orders.some(o=>o.i===i&&o.date>=todayVN()&&t.cap-left(s,i,o.date)>p.cap),'Sức chứa thấp hơn số đã đặt')
+ check(!s.orders.some(o=>o.i===i&&o.date>=todayVN()&&['Đã xếp','Hoàn thành'].includes(o.status)&&(t.cap-left(s,i,o.date)>p.cap||seatNums(o.place).some(n=>n>p.cap))),'Sức chứa thấp hơn số đã đặt')
  Object.assign(t,{price:p.price,child:p.child,cap:p.cap,time:p.time})
  }else if(p.op==='status'){
  let o=s.orders.find(v=>v.id===p.id)
@@ -102,22 +149,76 @@ const $=id=>document.getElementById(id),money=n=>n.toLocaleString('vi-VN')+' ₫
 let sales={open:true,sample:true}
 const tagSource=new URLSearchParams(location.search).get('src')
 if(tagSource&&/^[a-zA-Z0-9_-]{1,40}$/.test(tagSource))sessionStorage.laSource=tagSource
+let cfgEpoch=0,rateRev=null,checking=false,posting=false,ready=false
+const syncKey='lamour.public.v2'
+function publishSales(config,prices){
+ try{localStorage.setItem(syncKey,JSON.stringify({config,prices,at:Date.now()}))}catch{}
+}
 function showSales(c){
  sales=c
+ const notice=[!c.open&&c.pause,c.banner].filter(Boolean).join(' · ')
+ $('noticeTop').textContent=notice;$('noticeTop').hidden=!notice
+ $('contactBar').hidden=!(notice||c.hotline||c.zalo)
+ $('callTop').hidden=!c.hotline;$('callTop').href='tel:'+c.hotline
+ $('callTop').textContent='☎ Hotline '+c.hotline
+ $('zaloTop').hidden=!c.zalo;$('zaloTop').href='https://zalo.me/'+c.zalo
+ document.title=c.brand+' · '+T(0)
+ document.querySelectorAll('#guest .logo').forEach(a=>{
+  a.classList.toggle('customName',c.brand!=='L’Amour Cruise')
+  if(c.brand==='L’Amour Cruise')a.innerHTML='L’Amour<small>CRUISE</small>'
+  else a.textContent=c.brand
+ })
+ if($('installTitle'))$('installTitle').textContent=c.brand
+ const chat=document.querySelector('#chatBox .head>div')
+ if(chat&&chat.firstChild?.nodeType===3)chat.firstChild.data=c.brand
+ const tag=document.querySelector('#chosenText small');if(tag)tag.textContent=T(40)+' · '+c.brand
+ document.querySelector('.headline .ey').textContent=c.brand+' · HẠ LONG'
+ let rules=$('bookingRules')
+ if(!rules){rules=document.createElement('div');rules.id='bookingRules';$('detail').after(rules)}
+ const vi=locale==='vi'
+ rules.textContent=[c.port,c.days&&(vi?'Đặt trước tối đa ':'Book up to ')+c.days+(vi?' ngày':' days ahead'),c.lead&&(vi?'Đặt trước ít nhất ':'At least ')+c.lead+(vi?' phút':' min ahead'),(vi?'Tối đa ':'Max ')+c.limit+' '+T(38)].filter(Boolean).join(' · ')
+ $('day').min=$('depart').min=todayVN()
+ for(const opt of $('guests').options)opt.disabled=Number(opt.value)>c.limit
+ if(+$('guests').value>c.limit)$('guests').value=c.limit
+ $('find').querySelector('button').disabled=!c.open
+ if(!posting)$('send').disabled=!ready||!c.open||!trips[+$('trip').value]?.left
+ if(!c.open)$('err').textContent=c.pause
+ else if($('err').dataset.paused==='1')$('err').textContent=''
+ $('err').dataset.paused=c.open?'0':'1'
+ validateSales()
+
  const demo=$('demo')
- demo.hidden=!c.sample&&!c.banner&&c.open
- demo.textContent=[c.open?'':c.pause,c.banner,c.sample?T(32):''].filter(Boolean).join(' · ')
- if(!c.open)demo.style.cssText='background:#fee8c5;color:#703f0a;padding:14px'
+ demo.hidden=!c.sample
+ demo.textContent=T(32)
  $('day').max=$('depart').max=c.days?new Date(Date.parse(todayVN())+86400000*c.days).toISOString().slice(0,10):''
  $('adult').max=$('child').max=c.limit
  document.querySelector('#booking .hint:last-child').textContent=!c.open?c.pause:T(16)+(c.sample?' · '+T(32):'')
  let info=$('salesInfo')
  if(!info){info=document.createElement('div');info.id='salesInfo';info.className='wrap';demo.after(info)}
  info.replaceChildren()
- info.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;text-align:center;overflow-wrap:anywhere'
- for(let [title,url] of [[c.brand!== 'L’Amour Cruise'?c.brand:'',''],[c.port,''],[c.hotline?'☎ '+c.hotline:'','tel:'+c.hotline],[c.zalo?'Zalo ↗':'','https://zalo.me/'+c.zalo],...c.perks.map(v=>[v,''])]){
- if(title){const item=document.createElement(url?'a':'span');item.textContent=title;if(url)item.href=url;info.append(item)}
+ for(const v of [c.slogan==='Đặt vé du thuyền Hạ Long'&&locale!=='vi'?T(0):c.slogan,c.port,...c.perks].filter(Boolean)){
+  const item=document.createElement('span');item.textContent=v;info.append(item)
  }
+}
+function validateSales(){
+ const t=trips[+$('trip').value]
+ const late=t&&sales.lead&&Date.parse($('day').value+'T'+t.time+':00+07:00')<Date.now()+60000*sales.lead
+ $('rooms').setCustomValidity(t&&+$('trip').value&&+$('rooms').value>t.left?(locale==='vi'?'Không đủ phòng':'Not enough cabins'):'')
+ $('day').setCustomValidity(late?(locale==='vi'?'Đã qua hạn đặt trước cho chuyến này':'Booking deadline passed'):'')
+ const maxGuests=t&&!+$('trip').value?Math.min(t.left,sales.limit):sales.limit
+ $('adult').setCustomValidity(+$('adult').value + +$('child').value>maxGuests?(locale==='vi'?'Tổng số khách tối đa ':'Maximum guests ')+maxGuests:'')
+}
+async function refreshSales(){
+ if(document.hidden||checking||!API||posting)return
+ checking=true
+ const epoch=cfgEpoch
+ try{
+  const r=await api({op:'storefront'})
+  if(epoch!==cfgEpoch||!r?.config)return
+  if(JSON.stringify(r.config)!==JSON.stringify(sales))showSales(r.config)
+  if((rateRev!==null&&rateRev!==r.rates)||(!ready&&!trips.length))await load(true)
+  else validateSales()
+ }catch{}finally{checking=false}
 }
 let trips=[],data,key='',seq=0
 $('demo').hidden=admin&&!!API;if(API)$('demo').textContent=T(32)
@@ -138,28 +239,101 @@ function options(id,ts){
  el.replaceChildren(...ts.map((t,k)=>new Option(k?T(12)+' · '+t.name:T(11),k)))
  el.selectedIndex=Math.max(0,i)
 }
+function paintSeats(el,t,editable=false,chosen=[],i=0){
+ const vi=admin||locale==='vi',used=new Set(t.used||[])
+ const free=vi?'Trống':'Free',taken=vi?'Đã xếp':'Occupied'
+ const grid=document.createElement('div');grid.className='seatGrid'
+ const keyLine=document.createElement('div');keyLine.className='seatKey'
+ for(const txt of [free+' '+t.left,taken+' '+(t.cap-t.left),editable?'Đang chọn '+chosen.length:'',vi?'Sơ đồ quy ước':'Numbered layout',t.unmapped?(vi?'Chưa rõ vị trí ':'Unmapped ')+t.unmapped:''].filter(Boolean)){
+  const b=document.createElement('b');b.textContent=txt;keyLine.append(b)
+ }
+ for(let n=1;n<=t.cap;n++){
+  const cell=document.createElement(editable?'button':'span'),busy=used.has(n)
+  cell.className='seat'+(busy?' taken':chosen.includes(n)?' chosen':'')
+  cell.textContent=String(n).padStart(2,'0')
+  cell.setAttribute('aria-label',(busy?taken:free)+' '+n)
+  if(editable){cell.type='button';cell.dataset.seat=n;cell.disabled=busy;cell.setAttribute('aria-pressed',chosen.includes(n))}
+  grid.append(cell)
+ }
+ if(!i&&t.cap){
+  const nodes=Array.from(grid.children)
+  grid.classList.add('deckGrid')
+  function label(txt){const b=document.createElement('strong');b.textContent=txt;grid.append(b)}
+  label(vi?'Nhà hàng boong chính · Sân khấu bên phải →':'Main deck · Stage on right →')
+  let pos=0
+  for(const size of [5,4,4,5]){
+   if(pos>=t.cap)break
+   const row=document.createElement('div');row.className='tableLine';grid.append(row)
+   for(let j=0;j<size&&pos<t.cap;j++){
+    const table=document.createElement('div');table.className='seatTable'
+    const lbl=document.createElement('small');lbl.textContent='T'+(pos/4+1);table.append(lbl)
+    for(let z=0;z<4&&pos<t.cap;z++)table.append(nodes[pos++])
+    row.append(table)
+   }
+  }
+  if(t.cap>72){
+   label(vi?'Vị trí khác · Chưa xác định khu vực':'Other places · Zone unspecified')
+   const rest=document.createElement('div');rest.className='restSeats';rest.append(...nodes.slice(72));grid.append(rest)
+  }
+ }
+ const old=el.querySelector('.seatGrid')?.scrollTop||0
+ el.replaceChildren(keyLine,grid);grid.scrollTop=old
+}
+function seatStatus(t){
+ return t.left?T(15)+' '+t.left:(locale==='vi'?'Hết chỗ':'Sold out')
+}
 function calc(){
+ validateSales()
  const i=+$('trip').value,t=trips[i]
  if(!t)return
- $('roomLabel').hidden=!i
+ let map=$('publicMap')
+ if(!map){map=document.createElement('details');map.id='publicMap';map.className='seatBox';map.innerHTML='<summary></summary><div></div>';$('detail').after(map)}
+ const sig=JSON.stringify([i,t.cap,t.left,t.used,t.unmapped])
+ if(sig!==map.dataset.sig){
+  map.dataset.sig=sig
+  map.querySelector('summary').textContent=(locale==='vi'?(i?'Sơ đồ phòng':'Sơ đồ ghế'):(i?'Cabin map':'Seat map'))+' · '+seatStatus(t)
+  paintSeats(map.querySelector('div'),t,false,[],i)
+ }
+ $('send').disabled=posting||!ready||!sales.open||!t.left
+ $('rooms').disabled=!i;$('roomLabel').hidden=!i
  $('hour').value=t.time
- $('detail').textContent=T(15)+' · '+t.left+' '+T(i?37:38)+' · '+money(t.price)+' / '+T(i?37:3)+(i?' · '+T(33):' · '+money(t.child)+' / '+T(4))
+ $('detail').textContent=seatStatus(t)+(t.left?' '+T(i?37:38):'')+' · '+money(t.price)+' / '+T(i?37:3)+(i?' · '+T(33):' · '+money(t.child)+' / '+T(4))
  $('total').textContent=money(i?t.price*$('rooms').value:t.price*$('adult').value+t.child*$('child').value)
 }
-async function load(){
+async function load(background=false){
+ const epoch=cfgEpoch
  let n=++seq
+ ready=false
  $('send').disabled=true
  try{
  let result=await api({op:'availability',date:$('day').value,withConfig:true});let ts=result.trips||result
  if(n!==seq)return
- if(result.config)showSales(result.config);trips=ts;options('trip',ts);calc();$('err').textContent=sales.open?'':sales.pause;$('send').disabled=!sales.open
+ if(result.config&&epoch===cfgEpoch)showSales(result.config)
+ rateRev=result.rates||'0';trips=ts;ready=true
+ if(background===true&&$('trip').options.length){
+  const selection=$('pick').value,date=$('depart').value
+  drawCards();$('pick').value=selection;$('depart').value=date
+ }else options('trip',ts)
+ calc();if(!posting){$('err').textContent=sales.open?'':sales.pause}
  }catch(e){$('err').textContent=e.message}
 }
 if(!admin){
  $('day').min=todayVN();$('day').value=new Date(Date.now()+111600000).toISOString().slice(0,10)
- $('day').onchange=load;$('booking').oninput=calc;window.addEventListener('DOMContentLoaded',load,{once:true})
+ $('day').onchange=load;$('booking').oninput=calc;window.addEventListener('DOMContentLoaded',()=>{
+  try{const saved=JSON.parse(localStorage.getItem(syncKey));if(saved&&Date.now()-saved.at<300000)showSales(saved.config)}catch{}
+  load()
+  addEventListener('storage',e=>{
+   if(e.key!==syncKey||!e.newValue)return
+   const m=JSON.parse(e.newValue);cfgEpoch++;showSales(m.config)
+   if(m.prices&&!posting)load(true)
+  })
+  addEventListener('focus',refreshSales)
+  addEventListener('pageshow',e=>{if(e.persisted)refreshSales()})
+  document.addEventListener('visibilitychange',refreshSales)
+  setInterval(refreshSales,15000)
+ },{once:true})
  $('booking').onsubmit=async e=>{
- e.preventDefault();$('send').disabled=true;$('err').textContent='Đang ghi nhận…'
+ e.preventDefault();validateSales();if(!ready||!sales.open||!trips[+$('trip').value]?.left||posting||!$('booking').reportValidity())return;posting=true;$('send').disabled=true;$('err').textContent='Đang ghi nhận…'
  try{
  let o=await api({op:'book',source:sessionStorage.laSource||'Website',i:+$('trip').value,date:$('day').value,a:+$('adult').value,c:+$('child').value,rooms:+$('rooms').value,name:$('customer').value,phone:$('phone').value.replace(/[ ().-]/g,'')})
  remember(o.id);localStorage.laStarted="1";$('booking').hidden=true;$('receipt').hidden=false
@@ -174,7 +348,7 @@ if(!admin){
  }
  $('receipt').querySelector('b').after(contact)
  $('receipt').scrollIntoView()
- }catch(x){$('err').textContent=locale==='vi'?x.message:T(35);$('send').disabled=false}
+ }catch(x){$('err').textContent=locale==='vi'?x.message:T(35);$('send').disabled=!sales.open||!ready}finally{posting=false}
  }
 }else{
  $('guest').hidden=true;$('login').hidden=false;$('nav').href='index.html';$('nav').textContent='← Đặt vé'
@@ -192,7 +366,7 @@ function stepPic(d){showPic(pics[(current+d+14)%14])}
 $('viewer').onkeydown=e=>{if(e.key==='ArrowRight')stepPic(1);if(e.key==='ArrowLeft')stepPic(-1)}
 const life=[[19,'Nhà hàng','Nhà hàng bên vịnh','Những dãy bàn bên cửa sổ mở tầm nhìn ra mặt nước. Gỗ tối màu và ánh đèn ấm tạo nên không gian cho bữa tối trên vịnh.'],[60,'Boong tàu','Đón gió trên boong','Từ tầng cao nhất, ngắm các đảo đá nối tiếp nhau và sắc trời đổi màu khi nắng chiều dần tắt.'],[40,'Bể sục','Thư giãn ngoài trời','Bể sục nằm sát mép boong, hướng ra vịnh. Khi trời tối, dải đèn ấm chạy dọc thành bể.'],[69,'Spa','Khoảng lặng riêng','Không gian trị liệu với ánh sáng dịu, tông gỗ trầm và hai giường đặt cạnh nhau.']]
 function switchLife(i){let [n,label,title,desc]=life[i];lifePage=n;photo('lifeImg',n);$('lifeTitle').textContent=title;$('lifeText').textContent=desc;[...$('tabs').children].forEach((el,j)=>{el.classList.toggle('active',i===j);el.setAttribute('aria-pressed',i===j)})}
-function syncPhoto(){let i=+$('trip').value,t=trips[i];if(!t)return;photo('chosen',roomsPics[i]);$('chosenText').textContent=(i?t.name:T(11));let tag=document.createElement('small');tag.textContent=T(40)+' · L’AMOUR CRUISE';$('chosenText').append(tag);$('pick').value=i;$('depart').value=$('day').value}
+function syncPhoto(){let i=+$('trip').value,t=trips[i];if(!t)return;photo('chosen',roomsPics[i]);$('chosenText').textContent=(i?t.name:T(11));let tag=document.createElement('small');tag.textContent=T(40)+' · '+(sales.brand||'L’Amour Cruise');$('chosenText').append(tag);$('pick').value=i;$('depart').value=$('day').value}
 function selectTrip(i){$('trip').value=i;calc();syncPhoto();$('reserve').scrollIntoView()}
 function drawCards(){
  if(!trips.length)return
@@ -201,6 +375,7 @@ function drawCards(){
  trips.forEach((t,i)=>{
  let div=document.createElement('div');div.className='card'
  div.innerHTML='<button class="pic" aria-label="'+T(31)+' '+(i?t.name:T(11))+'"><img loading="lazy" class="cover" src="la'+roomsPics[i]+'.jpg" alt="Phối cảnh '+t.name+'"><span>'+(T(i?12:11))+'</span></button><h3>'+(i?t.name:T(11))+'</h3><p>'+t.time+' &nbsp; · &nbsp; '+(i?T(33):T(11))+'</p><div class="rate"><div><b>'+money(t.price)+'</b> / '+(T(i?37:3))+'</div><button>'+(T(i?13:0))+' →</button></div>'
+ const stat=document.createElement('strong');stat.textContent=seatStatus(t)+(t.left?' '+T(i?37:38):'');stat.className=t.left?'':'sold';div.querySelector('p').after(stat)
  div.querySelector('.pic').onclick=()=>showPic(roomsPics[i]);div.querySelector('.rate button').onclick=()=>selectTrip(i);$('cards').append(div)
  });syncPhoto()
 }
@@ -560,7 +735,7 @@ if(admin)(()=>{
    const result=await api(p)
    if(!result||!result.config)throw Error('Máy chủ chưa cập nhật. Vui lòng tải lại sau.')
    if(p.op==='changeAccess'&&p.kind==='admin')key=p.secret
-   data=result;dirty=false;$('pop').close();$('popInside').replaceChildren();$('login').hidden=true;$('desk').hidden=false
+   if(['settings','prices','updateOrder'].includes(p.op))publishSales(result.config,p.op!=='settings');data=result;dirty=false;$('pop').close();$('popInside').replaceChildren();$('login').hidden=true;$('desk').hidden=false
    if(p.op==='createStaff'){page=0;chip='Tất cả';q='';date='';when='all';sort='created'}
    $('deskTitle').textContent=data.config.brand+' · Quản lý'
    $('sync').textContent=(data.viewer?'Chỉ xem · ':'')+data.orders.length+' đơn · Cập nhật '+new Date().toLocaleTimeString('vi-VN')
@@ -589,12 +764,30 @@ if(admin)(()=>{
   const closed=!active(o)||o.status==='Hoàn thành'||data.viewer
   let info='<p>'+esc(o.id)+' · '+esc(o.trip)+' · '+dateLabel(o.date)+' · '+esc(o.time)+'</p><p>'+esc(o.name)+' · '+esc(o.phone)+' · '+o.a+' người lớn, '+o.c+' trẻ em'+(o.i?' · '+o.qty+' phòng':'')+' · '+money(o.total)+'</p><p>Đặt ngày '+dateLabel(created(o))+' · '+esc(o.source||'Website')+'</p>'
   if(closed)return popup(o.status,info+'<p>'+esc([o.ship,o.place,o.note,o.reason].filter(Boolean).join(' · '))+'</p>')
-  popup('Xử lý đơn',info+'<div class="cols">'+sel('Trạng thái','statusEdit',statuses,page===1?'Đã xếp':o.status)+input('Tàu / mã chuyến','ship',o.ship||'','text','maxlength="70"')+input(o.i?'Số phòng':'Số ghế','place',o.place||'','text','placeholder="A01, A02" maxlength="80"')+input('Ghi chú nội bộ','note',o.note||'','text','maxlength="240"')+'<label id="reasonRow" class="full">Lý do hủy<input id="reason" maxlength="150"></label></div>',()=>{
+  popup('Xử lý đơn',info+'<div class="cols">'+sel('Trạng thái','statusEdit',statuses,page===1?'Đã xếp':o.status)+input('Tàu / mã chuyến','ship',o.ship||'','text','maxlength="70"')+input(o.i?'Số phòng':'Số ghế','place',o.place||'','text','readonly placeholder="Chọn trên sơ đồ"')+input('Ghi chú nội bộ','note',o.note||'','text','maxlength="240"')+'<label id="reasonRow" class="full">Lý do hủy<input id="reason" maxlength="150"></label></div><div id="seatPicker" class="seatBox"></div>',()=>{
     let status=val('statusEdit')
+    if(['Đã xếp','Hoàn thành'].includes(status)&&chosen.length!==o.qty){$('popError').textContent='Chọn đủ '+o.qty+' vị trí';return}
     if(status==='Đã hủy'&&!confirm('Hủy đơn '+o.id+' và hoàn lại chỗ?'))return
     if(status==='Hoàn thành'&&!confirm('Kết thúc đơn '+o.id+'?'))return
     syncDesk({op:'updateOrder',id:o.id,version:o.version||0,status,ship:val('ship'),place:val('place'),note:val('note'),reason:val('reason')},'Đã cập nhật '+o.id)
   })
+  const avail={...data.trips[o.i],...occupancy(data,o.i,o.date,o.id)}
+  let chosen=[...new Set(seatNums(o.place).filter(n=>n>0&&n<=avail.cap&&!avail.used.includes(n)))]
+  function redraw(){
+   $('place').value=chosen.join(', ')
+   paintSeats($('seatPicker'),avail,true,chosen,o.i)
+   $('popError').textContent=''
+  }
+  redraw()
+  $('seatPicker').onclick=e=>{
+   const n=Number(e.target.dataset.seat);if(!n)return
+   if(chosen.includes(n))chosen=chosen.filter(v=>v!==n)
+   else if(chosen.length>=o.qty){$('popError').textContent='Đã đủ '+o.qty+' vị trí. Bỏ chọn để đổi chỗ.';return}
+   else chosen.push(n)
+   if(val('statusEdit')!=='Hoàn thành')$('statusEdit').value='Đã xếp'
+   $('statusEdit').onchange();redraw()
+   $('seatPicker').querySelector('[data-seat="'+n+'"]').focus({preventScroll:true})
+  }
   $('statusEdit').onchange=()=>{$('reasonRow').hidden=val('statusEdit')!=='Đã hủy';$('reason').required=!$('reasonRow').hidden}
   $('statusEdit').onchange()
  }
@@ -630,16 +823,28 @@ if(admin)(()=>{
   if(!data.viewer){$('newOrder').onclick=newOrder;$('download').onclick=()=>csv(shown)}
   $('tickets').onclick=actionRow;refreshRows()
  }
+ let mapDate=now(),mapI=0
  function assignView(){
   let allRows=data.orders.filter(o=>active(o)&&o.status!=='Hoàn thành'&&(assignRange==='all'||(assignRange==='future'?o.date>=now():o.date===shift(+assignRange))))
   let groups=new Map()
   for(let o of allRows){let k=o.date+' '+o.time+' '+o.i;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o)}
-  panel.innerHTML='<div class="filters"><select id="assignRange" aria-label="Ngày xếp chuyến">'+opts([['future','Từ hôm nay'],['0','Hôm nay'],['1','Ngày mai'],['all','Mọi ngày']],assignRange)+'</select><label class="check"><input type="checkbox" id="onlyOpen" '+(onlyOpen?'checked':'')+'> Chỉ đơn chưa xếp</label></div><p>Nhóm theo ngày, giờ và hạng vé. Chọn Xếp khách để ghi tàu, số ghế hoặc phòng.</p><div id="grouped"></div>'
+  panel.innerHTML='<div class="filters"><select id="assignRange" aria-label="Ngày xếp chuyến">'+opts([['future','Từ hôm nay'],['0','Hôm nay'],['1','Ngày mai'],['all','Mọi ngày']],assignRange)+'</select><label class="check"><input type="checkbox" id="onlyOpen" '+(onlyOpen?'checked':'')+'> Chỉ đơn chưa xếp</label></div><p>Đơn đã xếp và hoàn thành được tính vào sức chứa theo ngày và hạng vé. Đơn chờ chưa giữ chỗ.</p><div id="grouped"></div>'
   let html=''
   for(let [,rows] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
    let o=rows[0],filtered=rows.filter(o=>!onlyOpen||o.status!=='Đã xếp');if(!filtered.length)continue
    html+=box(dateLabel(o.date)+' · '+o.time+' · '+o.trip,'<p>'+sum(rows,people)+' khách · '+sum(rows,x=>x.qty)+(o.i?' phòng':' vé')+' · '+rows.filter(x=>x.status==='Đã xếp').length+'/'+rows.length+' đơn đã xếp · Còn '+left(data,o.i,o.date)+(o.i?' phòng':' chỗ')+' trong ngày</p>'+filtered.map(ticket).join(''))
   }
+  const board=document.createElement('div');board.className='box'
+  board.innerHTML='<h3>Sơ đồ ghế và phòng</h3><div class="cols">'+input('Ngày khởi hành','mapDate',mapDate,'date')+sel('Hạng vé','mapI',data.trips.map((t,i)=>[i,t.name+' · '+t.time]),mapI)+'</div><div id="deskMap" class="seatBox"></div><div id="mapRows"></div>'
+  panel.prepend(board)
+  function renderBoard(){
+   const t={...data.trips[mapI],...occupancy(data,mapI,mapDate)}
+   paintSeats($('deskMap'),t,false,[],mapI)
+   $('mapRows').innerHTML='<b>'+(t.left?'Còn '+t.left+(mapI?' phòng':' ghế'):'Hết chỗ')+'</b>'+data.orders.filter(o=>active(o)&&o.date===mapDate&&o.i===mapI&&(!onlyOpen||!['Đã xếp','Hoàn thành'].includes(o.status))).map(ticket).join('')
+   $('mapRows').onclick=actionRow
+  }
+  $('mapDate').onchange=()=>{mapDate=val('mapDate')||now();renderBoard()}
+  $('mapI').onchange=()=>{mapI=num('mapI');renderBoard()};renderBoard()
   $('grouped').innerHTML=html||empty('Chưa có khách cần xếp trong khoảng này.')
   $('grouped').onclick=actionRow;$('assignRange').onchange=()=>{assignRange=val('assignRange');assignView()};$('onlyOpen').onchange=()=>{onlyOpen=$('onlyOpen').checked;assignView()}
  }
@@ -668,13 +873,13 @@ if(admin)(()=>{
   const f=(k,title,type='text',attrs='maxlength="180"')=>input(title,'cfg'+k,c[k],type,attrs)
   const chk=(k,title)=>'<label class="check"><input type="checkbox" id="cfg'+k+'" '+(c[k]?'checked':'')+'>'+title+'</label>'
   panel.innerHTML='<form id="preferences">'+box('Nhận đơn','<div class="flex checkline">'+chk('open','Đang nhận đơn trên website')+chk('sample','Hiển thị cảnh báo giá mẫu')+'</div><div class="cols">'+f('pause','Thông báo khi tạm ngừng','text','required maxlength="180"')+f('banner','Thông báo đầu trang khách')+'</div>')+
-  box('Thương hiệu và liên hệ','<div class="cols">'+f('brand','Tên thương hiệu','text','required maxlength="42"')+f('hotline','Hotline','tel','pattern="0[0-9]{9,10}"')+f('zalo','Số Zalo','tel','pattern="0[0-9]{9,10}"')+f('port','Bến đón / địa chỉ')+f('slogan','Khẩu hiệu trên poster QR')+'</div>')+
+  box('Thương hiệu và liên hệ','<div class="cols">'+f('brand','Tên thương hiệu','text','required maxlength="42"')+f('hotline','Hotline góc trên bên phải','tel','pattern="0[0-9]{9,10}"')+f('zalo','Số Zalo','tel','pattern="0[0-9]{9,10}"')+f('port','Bến đón / địa chỉ')+f('slogan','Khẩu hiệu trang khách và poster QR')+'</div>')+
   box('Quy định đặt chỗ','<div class="cols">'+f('days','Số ngày đặt trước tối đa','number','min="0" max="730" required')+f('lead','Đặt trước ít nhất (phút)','number','min="0" max="1440" required')+f('limit','Số khách tối đa / đơn','number','min="1" max="260" required')+'</div><p>Giá trị 0 ở hai mục thời gian nghĩa là không giới hạn. Tính theo giờ Việt Nam.</p>')+
   box('Điểm nổi bật trên trang khách','<label>Mỗi dòng một tiện ích, tối đa 8 dòng<textarea rows="4" id="perks" maxlength="650">'+esc(c.perks.join('\n'))+'</textarea></label>')+
   box('Kết nối Telegram','<p>Đích nhận · '+(data.telegram?'Nhóm Telegram':'Chat riêng')+'</p>'+sel('Dịch tin khách sang','targetLang',Object.entries(LANGS),data.adminLang))+
   '<div class="actions"><button class="primary">Lưu cài đặt</button><button type="button" id="resetForm">Bỏ thay đổi</button></div></form><br>'+
   box('Hệ thống','<div class="actions"><button id="testBot">Gửi thử Telegram</button>'+link(data.sheet,'Mở Google Sheets')+'<button id="password">Đổi mật khẩu</button><button id="viewer">Mật khẩu chỉ xem</button>'+(data.viewerSet?'<button class="danger" id="removeView">Tắt quyền chỉ xem</button>':'')+'</div><p>Quyền chỉ xem vẫn thấy thông tin liên hệ. Chỉ cấp cho nhân viên được phép xem dữ liệu khách.</p>')
-  $('preferences').oninput=()=>dirty=true
+  $('preferences').oninput=()=>{dirty=true;$('preferences').querySelector('.primary').textContent='Lưu cài đặt lên trang khách'}
   $('resetForm').onclick=()=>{dirty=false;settingsView()}
   $('preferences').onsubmit=e=>{
    e.preventDefault();let cfg={...c}
