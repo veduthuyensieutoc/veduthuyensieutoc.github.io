@@ -14,7 +14,7 @@
 <div class="headline"><div><div class="ey">VỊNH HẠ LONG &nbsp; · &nbsp; VIỆT NAM</div><h1 id="slogan">Hạ Long<br><i>từ boong tàu L’Amour</i></h1></div><div class="controls"><span id="counter">01 / 03</span><button class="round" aria-label="Ảnh bìa trước" onclick="slide(-1)">←</button><button class="round" aria-label="Ảnh bìa tiếp theo" onclick="slide(1)">→</button></div></div></div>
 <form class="wrap finder" id="find"><label><span>Hành trình</span><select id="pick"></select></label><label><span>Ngày khởi hành</span><input id="depart" type="date" required></label><label><span>Người lớn</span><select id="guests"></select></label><button class="cta">Xem giá vé <span>→</span></button></form>
 <div id="demo">Bản thử · Giá mẫu · Chỉ lưu trên trình duyệt này · Chưa gửi Telegram</div>
-<div class="wrap block" id="journeys"><div class="title"><div><div class="ey">01 &nbsp; / &nbsp; CHỌN CHUYẾN ĐI</div><h2>Một ngày hay một đêm?</h2></div><p>Chọn vé tham quan theo người hoặc nghỉ đêm trong một trong năm hạng phòng. Mỗi phòng dành cho tối đa hai khách.</p></div><div class="cards" id="cards"></div></div>
+<div class="wrap" id="ride"><div><h3 id="rideTitle"></h3><span id="rideInfo"></span></div><label><span id="originText"></span><select id="origin"><option value="hanoi">Hà Nội</option><option value="haiphong">Hải Phòng</option><option value="vandon">Vân Đồn</option><option value="mongcai">Móng Cái</option></select></label><div>→ &nbsp; Hạ Long</div><a id="rideLink" target="_blank" rel="noopener noreferrer" class="cta"></a></div><div class="wrap block" id="journeys"><div class="title"><div><div class="ey">01 &nbsp; / &nbsp; CHỌN CHUYẾN ĐI</div><h2>Một ngày hay một đêm?</h2></div><p>Chọn vé tham quan theo người hoặc nghỉ đêm trong một trong năm hạng phòng. Mỗi phòng dành cho tối đa hai khách.</p></div><div class="cards" id="cards"></div></div>
 <div class="dark" id="life"><div class="wrap feature"><button class="pic" onclick="showPic(lifePage)" aria-label="Phóng to phối cảnh tiện ích"><img class="cover" id="lifeImg" loading="lazy" src="la19.jpg" alt="Nhà hàng"></button><div><div class="ey">02 &nbsp; / &nbsp; TRẢI NGHIỆM TRÊN TÀU</div><h2 id="lifeTitle">Nhà hàng bên vịnh</h2><div class="tabs" id="tabs"></div><p id="lifeText"></p><a href="#gallery" style="color:#f0cb94">Khám phá qua ảnh &nbsp; ↓</a></div></div></div>
 <div class="wrap block" id="gallery"><div class="title"><div><div class="ey">03 &nbsp; / &nbsp; THƯ VIỆN ẢNH</div><h2>Những góc nhìn L’Amour</h2></div><div><p>Ảnh trên trang là phối cảnh 3D theo hồ sơ thiết kế L’Amour Cruise. Không gian thực tế có thể thay đổi.</p><button class="txt" onclick="showPic(4)">Xem tất cả 14 ảnh ↗</button></div></div><div id="tiles" class="mosaic"></div></div>
 <div class="wrap book" id="reserve"><div class="bookphoto"><img class="cover" id="chosen" src="la7.jpg" loading="lazy" alt="L’Amour"><div id="chosenText"></div></div>
@@ -23,26 +23,171 @@
 <div class="row"><label>Ngày khởi hành<input type="date" id="day" required></label><label>Giờ khởi hành<input readonly id="hour"></label></div>
 <div class="row"><label>Người lớn<input type="number" id="adult" value="2" min="1" max="260" required></label><label>Trẻ em<input type="number" id="child" value="0" min="0" max="260" required></label><label id="roomLabel" hidden>Số phòng<input type="number" id="rooms" value="1" min="1" required></label></div>
 <div id="detail" class="hint"></div><br>
-<div class="row"><label>Họ và tên<input id="customer" autocomplete="name" placeholder="Nguyễn Văn An" required minlength="2" maxlength="70"></label><label>Số điện thoại<input type="tel" id="phone" autocomplete="tel" placeholder="09xxxxxxxx" pattern="0[0-9]{9}" required></label></div>
+<div class="row"><label>Họ và tên<input id="customer" autocomplete="name" placeholder="Nguyễn Văn An" required minlength="2" maxlength="70"></label><label>Số điện thoại<input type="tel" id="phone" autocomplete="tel" placeholder="0912 345 678" maxlength="24" required></label></div>
 <div class="row price">Tổng dự kiến<b id="total"></b></div><button id="send" disabled>Gửi yêu cầu đặt vé →</button><p id="err" role="alert"></p><div class="hint">Giá mẫu · Chỉ nhập thông tin giả khi dùng bản thử.</div></form><div id="receipt" hidden></div></section></div></div>
 <section id="login" hidden><h2>Quản lý đặt vé</h2><form id="auth"><label id="passlabel">Mật khẩu quản lý<input id="pass" type="password" autocomplete="current-password"></label><button id="enter">Đăng nhập</button></form></section>
 <section id="desk" hidden><div class="row"><h2>Quản lý chuyến tàu</h2><a href="index.html">Thoát ↗</a></div><details><summary>Giờ chạy, giá vé và sức chứa mỗi ngày</summary><form id="edit"><select id="product"></select><div class="row"><label>Giờ chạy<input type="time" id="start" required></label><label>Số chỗ / phòng<input type="number" min="0" max="260" id="cap" required></label></div><div class="row"><label>Giá người lớn / phòng (đ)<input type="number" id="fare" min="1" required></label><label id="cl">Giá trẻ em (đ)<input type="number" id="kid" min="0" required></label></div><button>Lưu cấu hình</button></form></details>
 <div class="row"><label>Tìm đơn<input id="query" placeholder="Mã, tên hoặc điện thoại"></label><label>Ngày đi<input id="filter" type="date"></label><label>Trạng thái<select id="state"><option value="">Tất cả</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đã hủy</option></select></label></div><button class="sub" id="refresh">Làm mới danh sách</button><p id="stats"></p><div id="orders"></div></section></main>
 <footer><div class="wrap"><a href="index.html" class="logo">L’Amour<small>CRUISE</small></a><a href="#journeys">Hành trình & phòng</a><a href="#gallery">Ảnh phối cảnh 3D</a><a href="admin.html">Quản lý ↗</a></div></footer>
 <dialog id="viewer"><button class="round close" aria-label="Đóng" onclick="$('viewer').close()">×</button><img id="big" alt=""><div class="row"><button class="round" aria-label="Ảnh trước" onclick="stepPic(-1)">←</button><span id="caption"></span><button class="round" aria-label="Ảnh sau" onclick="stepPic(1)">→</button></div></dialog>
-<script src="core.js"></script><script src="config.js"></script><script src="app.js"></script>
+<style>#language{width:auto;max-width:145px;color:inherit;background:#0d303b;border:1px solid #fff8;padding:10px;margin:0;border-radius:5px;font-size:14px}#ride{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:25px;padding:24px 30px;border:1px solid #ded6c4;background:#fffdf8;border-radius:6px}#ride h3{font:25px Georgia;margin:0}#rideInfo,#originText{color:#627377;font-size:13px}#ride label{max-width:220px}#origin{margin:3px 0 0}#rideLink{background:#133d47;color:white}#talk{position:fixed;z-index:50;right:20px;bottom:22px;background:#0c4e53;box-shadow:0 6px 28px #001f3440;color:white;border:1px solid #fff7;border-radius:30px;width:auto;padding:14px 21px}#badge{color:#ffdb94}#chatBox{z-index:55;position:fixed;right:18px;bottom:18px;background:white;border-radius:18px;box-shadow:0 8px 65px #041c3350;overflow:hidden;display:flex;flex-direction:column;width:min(395px,94vw);height:min(600px,90dvh);color:#143943}#chatBox .head{background:#103b44;color:white;padding:14px 17px;display:flex;align-items:center;gap:10px;justify-content:space-between}#chatBox .head button{width:auto;background:transparent;padding:5px;font-size:23px;margin:0}#chatBox small{text-align:left;font:12px Arial;letter-spacing:0;color:#f2d391}#topic{margin:10px 14px;width:calc(100% - 28px);padding:9px}#messages{flex:1;overflow:auto;padding:14px;background:#f6f5ee;display:flex;flex-direction:column;gap:10px}#messages div{white-space:pre-wrap;overflow-wrap:anywhere;background:white;align-self:flex-start;padding:10px 14px;border-radius:12px;max-width:88%;font-size:15px}#messages .mine{align-self:flex-end;color:white;background:#16535a}#messages details{font-size:12px;color:#56686b}#messages summary{padding:4px 0}#chatBox form{display:flex;gap:7px;padding:12px}#chatBox form>*{margin:0}#chatBox form button{width:auto}#chatStatus{padding:4px 12px;font-size:12px;color:#93401c}.langSetting{padding:12px 0}.langSetting button{width:auto;margin:0}.langSetting select{max-width:210px;margin:0 10px}body:not(.admin) .bar nav{gap:18px}.card .rate{flex-wrap:wrap}.card .rate button{max-width:100%}.finder label{min-width:0}.finder .cta{white-space:normal}.book input,.book select{min-width:0}.hero h1{max-width:880px}#ride a{white-space:normal}#ride:target{outline:2px solid #b58a52}
+@media(max-width:1100px){body:not(.admin) .bar nav{display:none}#ride{flex-wrap:wrap}#ride>div:first-child{width:100%}.headline h1{font-size:48px}.finder{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.bar .cta{display:none}#ride{padding:18px;gap:10px}#rideLink{width:100%;margin-top:6px}#ride label{min-width:117px}#chatBox{right:3vw;bottom:10px}#talk{right:13px;bottom:10px;font-size:14px;padding:11px 15px}.finder label:first-child,.finder button{grid-column:span 2}.headline h1{font-size:37px}.hero h1{letter-spacing:-.6px}#language{max-width:128px}footer{padding-bottom:90px}.book .row label{min-width:115px}.finder label{overflow:hidden}.finder input{max-width:100%}}
+</style><script>
+const LANGS={vi:'Tiếng Việt',en:'English',zh:'中文',ko:'한국어',ja:'日本語',fr:'Français',de:'Deutsch',es:'Español',ru:'Русский',th:'ไทย'}
+const locales={
+vi:'Đặt vé|Hành trình|Ngày đi|Người lớn|Trẻ em|Số phòng|Giờ khởi hành|Họ và tên|Số điện thoại|Tổng dự kiến|Gửi yêu cầu đặt vé|Trong ngày|Nghỉ đêm|Chọn phòng|Xem giá|Còn|Chờ xác nhận|Đặt thêm vé|Đặt xe ghép đón khách|Điểm đón|Mở trang đặt xe|Chat với nhà tàu|Hỏi trước khi đặt vé|Nhập tin nhắn|Gửi|Tự động dịch hai chiều|Bản gốc|Chưa kết nối Telegram · Bản thử|Tin nhắn chưa gửi. Thử lại|Hành trình & phòng|Trải nghiệm|Thư viện ảnh|Giá mẫu · Chỉ dùng dữ liệu giả|Mỗi phòng tối đa 2 khách, ít nhất 1 người lớn|Đã nhận yêu cầu|Kiểm tra số khách và thông tin liên hệ|Vé và xe được đặt riêng|Phòng|Chỗ|Quản lý|Ảnh phối cảnh 3D|Hạ Long từ boong tàu L’Amour|Nhà hàng|Boong tàu|Bể sục|Spa|Xem tất cả 14 ảnh',
+en:'Book now|Cruise|Departure date|Adults|Children|Rooms|Departure time|Full name|Phone number|Estimated total|Request booking|Day cruise|Overnight|Select room|Check rates|Available|Awaiting confirmation|Book again|Shared car to Ha Long|Pickup location|Book a ride|Chat with us|General enquiry|Type a message|Send|Two-way translation|Original|Demo · Telegram offline|Not sent. Try again|Cruises & suites|On board|Gallery|Sample prices · Test data only|1–2 guests per room, including at least one adult|Request received|Check guests and contact details|Transfers are booked separately|Room|Seats|Admin|3D renderings|Ha Long Bay aboard L’Amour|Restaurant|Sun deck|Hot tub|Spa|View all 14 images',
+zh:'立即预订|航程|出发日期|成人|儿童|房间数|出发时间|姓名|电话号码|预估总价|提交预订|日间游船|过夜游船|选择客房|查看价格|剩余|等待确认|再次预订|下龙湾拼车接送|上车地点|预订拼车|在线客服|预订前咨询|输入消息|发送|双向自动翻译|原文|演示版 · Telegram 未连接|发送失败，请重试|航程与客房|船上体验|相册|示例价格 · 仅限测试|每间房最多两人，至少一名成人|已收到申请|请检查人数及联系方式|接送服务需单独预订|间|座位|管理|三维效果图|搭乘 L’Amour 探索下龙湾|餐厅|观景甲板|按摩浴池|水疗|查看全部14张图片',
+ko:'예약하기|여정|출발일|성인|어린이|객실 수|출발 시간|성명|전화번호|예상 합계|예약 요청|당일 크루즈|숙박 크루즈|객실 선택|요금 보기|잔여|확인 대기 중|추가 예약|하롱베이 합승 픽업|픽업 장소|차량 예약|채팅 상담|예약 전 문의|메시지 입력|보내기|양방향 자동 번역|원문|데모 · 텔레그램 미연결|전송 실패. 다시 시도하세요|여정 및 객실|선상 체험|갤러리|예시 요금 · 테스트용|객실당 최대 2명, 성인 1명 이상|예약 요청 접수|인원 및 연락처를 확인하세요|픽업은 별도 예약입니다|객실|좌석|관리|3D 이미지|L’Amour와 함께하는 하롱베이|레스토랑|선데크|월풀|스파|사진 14장 보기',
+ja:'予約する|クルーズ|出発日|大人|子供|客室数|出発時刻|氏名|電話番号|合計見積額|予約を申し込む|日帰り|宿泊|客室を選択|料金を見る|残り|確認待ち|追加予約|ハロン湾への乗合送迎|乗車場所|送迎を予約|チャット相談|予約前のお問い合わせ|メッセージを入力|送信|双方向自動翻訳|原文|デモ版 · Telegram未接続|送信失敗。再試行してください|クルーズと客室|船内体験|ギャラリー|参考料金 · テスト専用|1室2名まで、大人1名以上|リクエストを受け付けました|人数と連絡先をご確認ください|送迎は別途予約が必要です|室|席|管理|完成予想図|L’Amourで巡るハロン湾|レストラン|デッキ|ジャグジー|スパ|全14枚を見る',
+fr:'Réserver|Croisière|Date de départ|Adultes|Enfants|Cabines|Heure de départ|Nom complet|Téléphone|Total estimé|Envoyer la demande|À la journée|Avec nuitée|Choisir la cabine|Voir les tarifs|Disponibles|En attente de confirmation|Autre réservation|Navette partagée vers Ha Long|Lieu de départ|Réserver le trajet|Nous contacter|Question générale|Votre message|Envoyer|Traduction automatique|Original|Démo · Telegram hors ligne|Échec de l’envoi. Réessayez|Croisières et cabines|À bord|Galerie|Tarifs fictifs · Test uniquement|2 personnes maximum par cabine, dont au moins un adulte|Demande reçue|Vérifiez les passagers et vos coordonnées|Navette à réserver séparément|Cabine|Places|Gestion|Rendus 3D|La baie d’Ha Long à bord de L’Amour|Restaurant|Pont soleil|Bain à remous|Spa|Voir les 14 images',
+de:'Jetzt buchen|Kreuzfahrt|Abfahrtstag|Erwachsene|Kinder|Kabinen|Abfahrtszeit|Vollständiger Name|Telefonnummer|Gesamtpreis ca.|Buchung anfragen|Tagesfahrt|Mit Übernachtung|Kabine wählen|Preise prüfen|Verfügbar|Bestätigung ausstehend|Weitere Buchung|Sammeltransfer nach Ha Long|Abholort|Transfer buchen|Kontakt per Chat|Allgemeine Anfrage|Nachricht schreiben|Senden|Automatische Übersetzung|Original|Demo · Telegram offline|Nicht gesendet. Erneut versuchen|Reisen und Kabinen|An Bord|Galerie|Beispielpreise · Nur Testdaten|Maximal 2 Gäste je Kabine, davon mindestens ein Erwachsener|Anfrage erhalten|Gäste und Kontaktdaten prüfen|Transfer separat buchen|Kabine|Plätze|Verwaltung|3D-Ansichten|Mit L’Amour durch die Ha-Long-Bucht|Restaurant|Sonnendeck|Whirlpool|Spa|Alle 14 Bilder',
+es:'Reservar|Crucero|Fecha de salida|Adultos|Niños|Camarotes|Hora de salida|Nombre completo|Teléfono|Total estimado|Solicitar reserva|Crucero de día|Con noche a bordo|Elegir camarote|Ver precios|Disponibles|Pendiente de confirmación|Otra reserva|Traslado compartido a Ha Long|Recogida|Reservar traslado|Chat en directo|Consulta general|Escribe un mensaje|Enviar|Traducción automática|Original|Demo · Telegram sin conexión|No enviado. Inténtalo de nuevo|Cruceros y camarotes|A bordo|Galería|Precios de ejemplo · Solo pruebas|Máximo 2 personas por camarote, incluido un adulto|Solicitud recibida|Revisa los pasajeros y tus datos|El traslado se reserva por separado|Camarote|Plazas|Administración|Imágenes 3D|La bahía de Ha Long a bordo de L’Amour|Restaurante|Cubierta|Jacuzzi|Spa|Ver las 14 imágenes',
+ru:'Забронировать|Круиз|Дата отправления|Взрослые|Дети|Каюты|Время отправления|Имя и фамилия|Телефон|Итого ориентировочно|Отправить заявку|Дневной круиз|С ночёвкой|Выбрать каюту|Цены|Доступно|Ожидает подтверждения|Ещё одна бронь|Совместный трансфер в Халонг|Место посадки|Заказать трансфер|Чат с командой|Общий вопрос|Ваше сообщение|Отправить|Автоперевод в обе стороны|Оригинал|Демо · Telegram не подключён|Не отправлено. Повторите попытку|Круизы и каюты|На борту|Галерея|Примерные цены · Только тестовые данные|До 2 гостей в каюте, минимум один взрослый|Заявка получена|Проверьте число гостей и контактные данные|Трансфер бронируется отдельно|Каюта|Места|Управление|3D-визуализации|Бухта Халонг на борту L’Amour|Ресторан|Палуба|Джакузи|Спа|Все 14 фото',
+th:'จองเลย|ทริปล่องเรือ|วันเดินทาง|ผู้ใหญ่|เด็ก|จำนวนห้อง|เวลาออกเรือ|ชื่อและนามสกุล|เบอร์โทรศัพท์|ยอดรวมโดยประมาณ|ส่งคำขอจอง|ไปเช้าเย็นกลับ|ค้างคืน|เลือกห้อง|ดูราคา|คงเหลือ|รอยืนยัน|จองเพิ่ม|รถรับส่งร่วมไปฮาลอง|จุดรับ|จองรถ|แชตกับเรา|สอบถามก่อนจอง|พิมพ์ข้อความ|ส่ง|แปลอัตโนมัติสองทาง|ต้นฉบับ|ทดลอง · ยังไม่เชื่อมต่อ Telegram|ส่งไม่สำเร็จ ลองอีกครั้ง|ทริปและห้องพัก|บนเรือ|แกลเลอรี|ราคาตัวอย่าง · สำหรับทดสอบ|ห้องละไม่เกิน 2 คน มีผู้ใหญ่อย่างน้อย 1 คน|ได้รับคำขอแล้ว|ตรวจสอบจำนวนคนและข้อมูลติดต่อ|จองรถแยกต่างหาก|ห้อง|ที่นั่ง|ผู้ดูแล|ภาพจำลอง 3 มิติ|อ่าวฮาลองบนเรือ L’Amour|ห้องอาหาร|ดาดฟ้า|อ่างน้ำวน|สปา|ดูภาพทั้งหมด 14 ภาพ'
+}
+const lang=localStorage.laLang||navigator.language.split('-')[0],locale=Object.hasOwn(LANGS,lang)?lang:'en',words=locales[locale].split('|'),T=i=>words[i]
+document.documentElement.lang=locale
+
+</script><script>const sessionId=localStorage.laSession||(localStorage.laSession=crypto.randomUUID())</script><script>
+function seed(){
+ return ['Tham quan trong ngày','Oriental Type 1','Oriental Type 2','Royal Palace','Majestic','Royal King'].map((name,i)=>({name,time:i?'12:00':'08:00',price:[850000,3500000,4200000,5500000,6800000,9000000][i],child:i?0:550000,cap:i?4:260}))
+}
+function todayVN(){return new Date(Date.now()+25200000).toISOString().slice(0,10)}
+function check(ok,msg){if(!ok)throw Error(msg)}
+function left(s,i,date){return s.trips[i].cap-s.orders.filter(o=>o.i===i&&o.date===date&&o.status!=='Đã hủy').reduce((n,o)=>n+o.qty,0)}
+function run(s,p,admin,id){
+ let {i,date,a,c,rooms,name,phone}=p
+ if(typeof phone==='string')phone=phone.replace(/[ ().-]/g,'').replace(/^\+84/,'0')
+ let t=s.trips[i]
+ if(p.op==='availability'||p.op==='book'){
+ check(/^\d{4}-\d\d-\d\d$/.test(date)&&date>=todayVN()&&new Date(date).toISOString().slice(0,10)===date,'Ngày đi không hợp lệ')
+ let trips=s.trips.map((v,k)=>({...v,left:left(s,k,date)}))
+ if(p.op==='availability')return trips
+ check(Number.isInteger(i)&&t&&[a,c,rooms].every(n=>Number.isInteger(n)&&n>=0&&n<=260)&&a>0,'Kiểm tra số khách')
+ check(!i||(rooms>0&&a>=rooms&&a+c<=rooms*2),'Mỗi phòng cần ít nhất 1 người lớn và tối đa 2 khách')
+ check(typeof name==='string'&&name.trim().length>=2&&name.length<=70&&/^0[35789]\d{8}$/.test(phone),'Kiểm tra họ tên và số điện thoại di động Việt Nam')
+ let qty=i?rooms:a+c
+ check(qty<=trips[i].left,'Không đủ chỗ. Vui lòng chọn lại.')
+ let o={id,i,date,a,c,qty,name:name.trim(),phone,trip:t.name,time:t.time,total:i?rooms*t.price:a*t.price+c*t.child,status:'Chờ xác nhận',created:new Date().toISOString()}
+ s.orders.unshift(o);return o
+ }
+ check(admin,'Mật khẩu không đúng')
+ if(p.op==='save'){
+ check(Number.isInteger(i)&&t&&[p.price,p.child,p.cap].every(n=>Number.isInteger(n)&&n>=0&&n<=1e9)&&p.price>0&&p.cap<=260&&/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time),'Kiểm tra giá, giờ và sức chứa')
+ check(!s.orders.some(o=>o.i===i&&o.date>=todayVN()&&t.cap-left(s,i,o.date)>p.cap),'Sức chứa thấp hơn số đã đặt')
+ Object.assign(t,{price:p.price,child:p.child,cap:p.cap,time:p.time})
+ }else if(p.op==='status'){
+ let o=s.orders.find(v=>v.id===p.id)
+ check(o&&o.status!=='Đã hủy'&&['Đã xác nhận','Đã hủy'].includes(p.status),'Đơn không còn khả dụng')
+ o.status=p.status
+ }else check(p.op==='list','Yêu cầu không hợp lệ')
+ return s
+}
+
+</script><script src="config.js"></script><script>
+
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString('vi-VN')+' ₫',admin=location.pathname.endsWith('admin.html')||location.hash==='#admin'
+let trips=[],data,key='',seq=0
+$('demo').hidden=!!API
+async function api(p){
+ if(API){
+ const res=await fetch(API,{method:'POST',body:JSON.stringify({...p,key,lang:locale,sid:sessionId})})
+ const out=await res.json()
+ if(out.error)throw Error(out.error)
+ return out.value
+ }
+ const s=JSON.parse(localStorage.lamourV1||'null')||{trips:seed(),orders:[]}
+ const result=run(s,p,admin,'LA-'+crypto.randomUUID().slice(0,12).toUpperCase())
+ localStorage.lamourV1=JSON.stringify(s)
+ return result
+}
+function options(id,ts){
+ let el=$(id),i=el.selectedIndex
+ el.replaceChildren(...ts.map((t,k)=>new Option(k?T(12)+' · '+t.name:T(11),k)))
+ el.selectedIndex=Math.max(0,i)
+}
+function calc(){
+ const i=+$('trip').value,t=trips[i]
+ if(!t)return
+ $('roomLabel').hidden=!i
+ $('hour').value=t.time
+ $('detail').textContent=T(15)+' · '+t.left+' '+T(i?37:38)+' · '+money(t.price)+' / '+T(i?37:3)+(i?' · '+T(33):' · '+money(t.child)+' / '+T(4))
+ $('total').textContent=money(i?t.price*$('rooms').value:t.price*$('adult').value+t.child*$('child').value)
+}
+async function load(){
+ let n=++seq
+ $('send').disabled=true
+ try{
+ let ts=await api({op:'availability',date:$('day').value})
+ if(n!==seq)return
+ trips=ts;options('trip',ts);calc();$('err').textContent='';$('send').disabled=false
+ }catch(e){$('err').textContent=e.message}
+}
+if(!admin){
+ $('day').min=todayVN();$('day').value=new Date(Date.now()+111600000).toISOString().slice(0,10)
+ $('day').onchange=load;$('booking').oninput=calc;load()
+ $('booking').onsubmit=async e=>{
+ e.preventDefault();$('send').disabled=true;$('err').textContent='Đang ghi nhận…'
+ try{
+ let o=await api({op:'book',i:+$('trip').value,date:$('day').value,a:+$('adult').value,c:+$('child').value,rooms:+$('rooms').value,name:$('customer').value,phone:$('phone').value.replace(/[ ().-]/g,'')})
+ remember(o.id);localStorage.laStarted="1";$('booking').hidden=true;$('receipt').hidden=false
+ $('receipt').innerHTML='<h2>'+T(34)+'</h2><b></b><p></p><p>'+T(16)+'</p><button onclick="openChat()">'+T(21)+'</button><a class="cta" href="#ride">'+T(18)+' ↗</a><button class="sub" onclick="location.reload()">'+T(17)+'</button>'
+ $('receipt').querySelector('b').textContent=o.id
+ $('receipt').querySelector('p').textContent=(o.i?o.trip:T(11))+' · '+o.date+' · '+o.time+' · '+money(o.total)
+ $('receipt').scrollIntoView()
+ }catch(x){$('err').textContent=locale==='vi'?x.message:T(35);$('send').disabled=false}
+ }
+}else{
+ $('guest').hidden=true;$('login').hidden=false;$('nav').href='index.html';$('nav').textContent='← Đặt vé'
+ if(!API){$('passlabel').hidden=true;$('enter').textContent='Mở quản lý bản thử'}
+}
+function fields(){
+ let i=+$('product').value,t=data.trips[i]
+ $('fare').value=t.price;$('kid').value=t.child;$('cap').value=t.cap;$('start').value=t.time;$('cl').hidden=!!i
+}
+function render(){
+ let list=data.orders.filter(o=>(!$('filter').value||o.date===$('filter').value)&&(!$('state').value||o.status===$('state').value)&&(o.name+o.phone+o.id).toLowerCase().includes($('query').value.trim().toLowerCase()))
+ $('stats').textContent=list.length+' đơn · Tổng giá trị đã xác nhận '+money(list.reduce((n,o)=>n+(o.status==='Đã xác nhận'?o.total:0),0))
+ $('orders').replaceChildren()
+ for(let o of list){
+ let el=document.createElement('article')
+ el.innerHTML='<strong></strong><h3></h3><div></div><p></p>'
+ el.children[0].textContent=o.id+' · '+o.status
+ el.children[1].textContent=o.name+' · '+o.phone
+ el.children[2].textContent=o.trip+' · '+o.date+' lúc '+o.time
+ el.children[3].textContent=o.a+' người lớn, '+o.c+' trẻ em'+(o.i?' · '+o.qty+' phòng':'')+' · '+money(o.total)
+ if(o.status!=='Đã hủy')for(let status of ['Đã xác nhận','Đã hủy']){
+ if(o.status===status)continue
+ let b=document.createElement('button');b.textContent=status==='Đã hủy'?'Hủy đơn':'Xác nhận';if(status==='Đã hủy')b.className='sub'
+ b.onclick=()=>{if(confirm(b.textContent+' '+o.id+'?'))manage({op:'status',id:o.id,status})};el.append(b,' ')
+ }
+ $('orders').append(el)
+ }
+}
+async function manage(p={op:'list'}){
+ try{data=await api(p);$('login').hidden=true;$('desk').hidden=false;options('product',data.trips);fields();render();if(p.op==='save')alert('Đã lưu cấu hình')}
+ catch(e){alert(e.message)}
+}
+$('auth').onsubmit=e=>{e.preventDefault();key=$('pass').value;$('pass').value='';manage()}
+$('product').onchange=fields;$('refresh').onclick=()=>manage()
+for(let id of ['query','filter','state'])$(id).oninput=render
+$('edit').onsubmit=e=>{e.preventDefault();manage({op:'save',i:+$('product').value,time:$('start').value,price:+$('fare').value,child:+$('kid').value,cap:+$('cap').value})}
+
+</script>
 <script>
 const names={4:'Toàn cảnh du thuyền',6:'L’Amour lúc chạng vạng',7:'Boong tàu từ trên cao',10:'Không gian ngoài trời',14:'Sảnh đón khách',19:'Nhà hàng',26:'Oriental Type 1',32:'Oriental Type 2',35:'Royal Palace',40:'Bể sục ngoài trời',44:'Majestic',49:'Royal King',60:'Boong ngắm vịnh',69:'Phòng spa'}
 const pics=[4,6,7,10,14,19,26,32,35,40,44,49,60,69],roomsPics=[7,26,32,35,44,49],heroPics=[6,40,4]
 let current=0,heroNo=0,lifePage=19
 function photo(el,n){$(el).src='la'+n+'.jpg';$(el).alt='Phối cảnh '+names[n]}
 function slide(n){heroNo=(heroNo+n+3)%3;photo('heroImg',heroPics[heroNo]);$('counter').textContent='0'+(heroNo+1)+' / 03';$('slogan').innerHTML=['Hạ Long<br><i>từ boong tàu L’Amour</i>','Chiều buông<br><i>trên mặt vịnh</i>','Một đêm<br><i>giữa vịnh Hạ Long</i>'][heroNo]}
-function showPic(n){current=pics.indexOf(n);photo('big',n);$('caption').textContent=(current+1)+' / 14  ·  '+names[n]+'  ·  Phối cảnh 3D';if(!$('viewer').open)$('viewer').showModal()}
+function showPic(n){current=pics.indexOf(n);photo('big',n);$('caption').textContent=(current+1)+' / 14  ·  '+names[n]+'  ·  '+T(40);if(!$('viewer').open)$('viewer').showModal()}
 function stepPic(d){showPic(pics[(current+d+14)%14])}
 $('viewer').onkeydown=e=>{if(e.key==='ArrowRight')stepPic(1);if(e.key==='ArrowLeft')stepPic(-1)}
 const life=[[19,'Nhà hàng','Nhà hàng bên vịnh','Những dãy bàn bên cửa sổ mở tầm nhìn ra mặt nước. Gỗ tối màu và ánh đèn ấm tạo nên không gian cho bữa tối trên vịnh.'],[60,'Boong tàu','Đón gió trên boong','Từ tầng cao nhất, ngắm các đảo đá nối tiếp nhau và sắc trời đổi màu khi nắng chiều dần tắt.'],[40,'Bể sục','Thư giãn ngoài trời','Bể sục nằm sát mép boong, hướng ra vịnh. Khi trời tối, dải đèn ấm chạy dọc thành bể.'],[69,'Spa','Khoảng lặng riêng','Không gian trị liệu với ánh sáng dịu, tông gỗ trầm và hai giường đặt cạnh nhau.']]
 function switchLife(i){let [n,label,title,desc]=life[i];lifePage=n;photo('lifeImg',n);$('lifeTitle').textContent=title;$('lifeText').textContent=desc;[...$('tabs').children].forEach((el,j)=>{el.classList.toggle('active',i===j);el.setAttribute('aria-pressed',i===j)})}
-function syncPhoto(){let i=+$('trip').value,t=trips[i];if(!t)return;photo('chosen',roomsPics[i]);$('chosenText').textContent=t.name;let tag=document.createElement('small');tag.textContent='PHỐI CẢNH 3D  ·  L’AMOUR CRUISE';$('chosenText').append(tag);$('pick').value=i;$('depart').value=$('day').value}
+function syncPhoto(){let i=+$('trip').value,t=trips[i];if(!t)return;photo('chosen',roomsPics[i]);$('chosenText').textContent=(i?t.name:T(11));let tag=document.createElement('small');tag.textContent=T(40)+' · L’AMOUR CRUISE';$('chosenText').append(tag);$('pick').value=i;$('depart').value=$('day').value}
 function selectTrip(i){$('trip').value=i;calc();syncPhoto();$('reserve').scrollIntoView()}
 function drawCards(){
  if(!trips.length)return
@@ -50,7 +195,7 @@ function drawCards(){
  $('cards').replaceChildren()
  trips.forEach((t,i)=>{
  let div=document.createElement('div');div.className='card'
- div.innerHTML='<button class="pic" aria-label="Xem ảnh '+t.name+'"><img loading="lazy" class="cover" src="la'+roomsPics[i]+'.jpg" alt="Phối cảnh '+t.name+'"><span>'+(i?'Nghỉ đêm':'Trong ngày')+'</span></button><h3>'+t.name+'</h3><p>'+t.time+' &nbsp; · &nbsp; '+(i?'Tối đa 2 khách / phòng':'Vé người lớn và trẻ em')+'</p><div class="rate"><div><b>'+money(t.price)+'</b> / '+(i?'phòng':'người lớn')+'</div><button>'+(i?'Chọn phòng':'Chọn vé')+' →</button></div>'
+ div.innerHTML='<button class="pic" aria-label="'+T(31)+' '+(i?t.name:T(11))+'"><img loading="lazy" class="cover" src="la'+roomsPics[i]+'.jpg" alt="Phối cảnh '+t.name+'"><span>'+(T(i?12:11))+'</span></button><h3>'+(i?t.name:T(11))+'</h3><p>'+t.time+' &nbsp; · &nbsp; '+(i?T(33):T(11))+'</p><div class="rate"><div><b>'+money(t.price)+'</b> / '+(T(i?37:3))+'</div><button>'+(T(i?13:0))+' →</button></div>'
  div.querySelector('.pic').onclick=()=>showPic(roomsPics[i]);div.querySelector('.rate button').onclick=()=>selectTrip(i);$('cards').append(div)
  });syncPhoto()
 }
@@ -59,11 +204,112 @@ else{
  $('tabs').innerHTML=life.map((l,i)=>'<button onclick="switchLife('+i+')">'+l[1]+'</button>').join('');switchLife(0)
  $('tiles').innerHTML=[4,14,10,60,69].map(n=>'<button onclick="showPic('+n+')"><img class="cover" loading="lazy" alt="'+names[n]+'" src="la'+n+'.jpg"><span>'+names[n]+'</span></button>').join('')
  $('depart').min=todayVN();$('depart').value=$('day').value
- for(let i=1;i<=260;i++)$('guests').add(new Option(i+' người',i,false,i===2))
+ for(let i=1;i<=260;i++)$('guests').add(new Option(String(i),i,false,i===2))
  $('find').onsubmit=async e=>{e.preventDefault();let i=+$('pick').value;$('day').value=$('depart').value;$('adult').value=$('guests').value;$('child').value=0;$('rooms').value=i?Math.ceil(+$('adult').value/2):1;await load();selectTrip(i)}
  $('trip').addEventListener('change',syncPhoto)
  $('adult').onchange=()=>$('guests').value=$('adult').value
  new MutationObserver(drawCards).observe($('trip'),{childList:true});drawCards()
- $('booking').addEventListener('submit',()=>{if(!API)$('err').textContent='Đang lưu bản thử…'})
+ $('booking').addEventListener('submit',()=>{if(!API)$('err').textContent=T(32)})
 }
+</script><script>
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+const qs=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const choice=(id,selected)=>{const s=el('select');s.id=id;s.setAttribute('aria-label','Language');for(const [k,v] of Object.entries(LANGS))s.add(new Option(v,k,false,k===selected));return s}
+let topics=JSON.parse(localStorage.laTopics||'[]'),active=localStorage.laActive||'',running=false,unread=0,pollId
+function remember(id){if(!topics.includes(id)){topics.unshift(id);topics=topics.slice(0,15);localStorage.laTopics=JSON.stringify(topics)}active=id;localStorage.laActive=id;fillTopics()}
+function fillTopics(){$('topic').replaceChildren(new Option(T(22),''),...topics.map(id=>new Option(id,id)));$('topic').value=active}
+function messages(){return JSON.parse(localStorage.laMessages||'[]')}
+function showMessages(){
+ const box=$('messages'),list=messages().filter(m=>m.topic===active),atEnd=box.scrollHeight-box.clientHeight-box.scrollTop<50
+ box.replaceChildren()
+ if(!list.length)box.append(el('div',API?T(21)+' · L’Amour Cruise':T(27)))
+ for(const m of list){
+ let b=el('div',m.mine?m.text:(m.translated||m.text),m.mine?'mine':'reply')
+ if(!m.mine&&m.translated&&m.text!==m.translated){let d=el('details');d.append(el('summary',T(26)),document.createTextNode(m.text));b.append(d)}
+ box.append(b)
+ }
+ if(atEnd)box.scrollTop=box.scrollHeight
+}
+function updateBadge(){
+ const seen=JSON.parse(localStorage.laSeen||'{}'),counts={}
+ for(const m of messages())if(!m.mine&&m.id>(seen[m.topic]||0))counts[m.topic]=(counts[m.topic]||0)+1
+ unread=Object.values(counts).reduce((a,b)=>a+b,0);$('badge').textContent=unread?' • '+unread:''
+ for(const o of $('topic').options)o.textContent=(o.value||T(22))+(counts[o.value]?' ('+counts[o.value]+')':'')
+}
+function markRead(){
+ if($('chatBox').hidden||document.hidden)return
+ const seen=JSON.parse(localStorage.laSeen||'{}')
+ seen[active]=Math.max(seen[active]||0,...messages().filter(m=>m.topic===active).map(m=>m.id))
+ localStorage.laSeen=JSON.stringify(seen);updateBadge()
+}
+async function poll(){
+ if(!API||running||document.hidden)return
+ if($('chatBox').hidden&&!localStorage.laStarted)return
+ running=true
+ try{
+ const rows=await api({op:'history'})
+ const old=localStorage.laMessages
+ localStorage.laMessages=JSON.stringify(rows)
+ if(old!==localStorage.laMessages){showMessages();updateBadge()}
+ markRead();$('chatStatus').textContent=''
+ }catch{$('chatStatus').textContent='⚠ '+T(28)}finally{running=false}
+}
+function schedule(){clearInterval(pollId);pollId=setInterval(poll,$('chatBox').hidden?20000:6500)}
+function openChat(){if(!localStorage.laActive&&!topics.length)active='';$('talk').hidden=true;$('chatBox').hidden=false;fillTopics();showMessages();markRead();poll();schedule();$('message').focus()}
+function closeChat(){$('chatBox').hidden=true;$('talk').hidden=false;updateBadge();schedule()}
+function chatUI(){
+ document.body.insertAdjacentHTML('beforeend','<button id="talk"><span>✉ &nbsp;'+T(21)+'</span><span id="badge"></span></button><div id="chatBox" role="dialog" aria-label="'+T(21)+'" hidden><div class="head"><div>L’Amour Cruise<small>'+T(25)+' · '+LANGS[locale]+'</small></div><button id="hideChat" aria-label="Close">×</button></div><select id="topic" aria-label="'+T(1)+'"></select><div id="messages" aria-live="polite"></div><div id="chatStatus" role="status"></div><form id="chatForm"><input id="message" autocomplete="off" required maxlength="800" placeholder="'+T(23)+'"><button id="sendChat">'+T(24)+'</button></form></div>')
+ $('talk').onclick=openChat;$('hideChat').onclick=closeChat
+ $('topic').onchange=()=>{active=$('topic').value;localStorage.laActive=active;showMessages();markRead();poll()}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chatBox').hidden)closeChat()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){poll();markRead()}})
+ fillTopics();updateBadge();schedule()
+ if(!API){$('sendChat').disabled=true;$('message').disabled=true;$('chatStatus').textContent=T(27)}
+ $('chatForm').onsubmit=async e=>{
+ e.preventDefault();let text=$('message').value.trim();if(!text||!API||$('sendChat').disabled)return
+ $('sendChat').disabled=true;$('message').readOnly=true;$('chatStatus').textContent='…'
+ let stamp=active+'|'+text
+ if(window.lastStamp!==stamp){window.lastStamp=stamp;window.msgKey=crypto.randomUUID()}
+ try{await api({op:'message',topic:active,text,nonce:window.msgKey});window.lastStamp=null;$('message').value='';localStorage.laStarted='1';$('chatStatus').textContent='✓';await poll()}
+ catch{$('chatStatus').textContent=T(28)}
+ finally{$('sendChat').disabled=false;$('message').readOnly=false}
+ }
+}
+function localize(){
+ let pickerLang=choice('language',locale);qs('.bar').append(pickerLang)
+ pickerLang.onchange=()=>{localStorage.laLang=pickerLang.value;location.reload()}
+ const set=(s,i)=>qs(s).textContent=T(i), labels=(s,ids)=>all(s).forEach((l,i)=>{const x=l.querySelector('span')||l.firstChild;x.textContent=T(ids[i])})
+ labels('#booking label',[1,2,6,3,4,5,7,8]);labels('#find label',[1,2,3])
+ set('#booking h2',0);set('#send',10);set('#rideTitle',18);set('#rideInfo',36);set('#originText',19)
+ $('rideLink').textContent=T(20)+' ↗'
+ function route(){$('rideLink').href='https://xeghepsieutoc.github.io/?'+new URLSearchParams({service:'ghep',from:$('origin').value,to:'halong',lang:locale,src:'lamour'})}
+ $('origin').value=localStorage.laPickup||'hanoi';route();$('origin').onchange=()=>{localStorage.laPickup=$('origin').value;route()}
+ $('phone').parentElement.firstChild.textContent=T(8)+' · VN (+84)'
+ $('phone').placeholder='0912 345 678'
+ $('phone').oninput=()=>$('phone').setCustomValidity('')
+ $('booking').addEventListener('submit',e=>{const f=$('phone'),v=f.value.replace(/[ ().-]/g,'').replace(/^\+84/,'0');if(!/^0[35789]\d{8}$/.test(v)){e.preventDefault();e.stopImmediatePropagation();f.setCustomValidity(T(8)+' · Việt Nam: 0912 345 678 / +84 912 345 678');f.reportValidity()}else f.value=v},true)
+ $('customer').placeholder=T(7);qs('.price').firstChild.textContent=T(9);qs('#booking .hint:last-child').textContent=API?T(16):T(32)
+ if(locale!=='vi'){
+ document.title='L’Amour Cruise · '+T(0);qs('.bar .cta').textContent=T(0)+' ↗';qs('#find button').textContent=T(14)+' →'
+ all('.bar nav a').forEach((a,i)=>a.textContent=T(29+i));$('demo').textContent=T(32)
+ qs('.headline .ey').textContent='HA LONG BAY · VIETNAM';$('slogan').textContent=T(41)
+ const oldSlide=slide;slide=d=>{oldSlide(d);$('slogan').textContent=[T(41),T(44),T(12)][heroNo]}
+ qs('#journeys .ey').textContent='01 / L’AMOUR CRUISE';set('#journeys h2',29);set('#journeys p',33)
+ qs('#life .ey').textContent='02 / '+T(30);qs('#life a').textContent=T(31)+' ↓'
+ life.forEach((l,i)=>{l[1]=l[2]=T(42+i);l[3]=T(40)+' · L’Amour Cruise';names[l[0]]=l[1]})
+ all('#tabs button').forEach((b,i)=>b.textContent=T(42+i));switchLife(0)
+ qs('#gallery .ey').textContent='03 / L’AMOUR CRUISE';set('#gallery h2',31);set('#gallery p',40);set('#gallery .txt',46)
+ for(let n of [4,6,7,10,14])names[n]='L’Amour Cruise'
+ all('#tiles span').forEach((b,i)=>b.textContent=names[[4,14,10,60,69][i]])
+ all('footer a').slice(1).forEach((a,i)=>a.textContent=T([29,40,39][i]))
+ }
+ chatUI()
+}
+if(!admin)localize()
+else{
+ let bar=el('div',null,'langSetting'),adminLang=choice('adminLang',localStorage.laAdminLang||'vi'),saveLang=el('button','Lưu ngôn ngữ Telegram')
+ bar.append('Dịch tin khách sang ',adminLang,saveLang);$('desk').querySelector('details').before(bar)
+ saveLang.onclick=async()=>{try{if(!API)throw Error('Bản thử chưa kết nối Telegram');await api({op:'adminLang',target:adminLang.value});localStorage.laAdminLang=adminLang.value;alert('Đã lưu')}catch(e){alert(e.message)}}
+}
+
 </script></body></html>
