@@ -222,10 +222,15 @@ function messages(){return JSON.parse(localStorage.laMessages||'[]')}
 function showMessages(){
  const box=$('messages'),list=messages().filter(m=>m.topic===active),atEnd=box.scrollHeight-box.clientHeight-box.scrollTop<50
  box.replaceChildren()
- if(!list.length)box.append(el('div',API?T(21)+' · L’Amour Cruise':T(27)))
+ if(!list.length&&!pending.some(m=>m.topic===active))box.append(el('div',API?T(21)+' · L’Amour Cruise':T(27)))
  for(const m of list){
  let b=el('div',m.mine?m.text:(m.translated||m.text),m.mine?'mine':'reply')
  if(!m.mine&&m.translated&&m.text!==m.translated){let d=el('details');d.append(el('summary',T(26)),document.createTextNode(m.text));b.append(d)}
+ box.append(b)
+ }
+ for(const m of pending.filter(m=>m.topic===active&&!list.some(x=>x.nonce===m.nonce))){
+ const b=el('div',m.text+(m.failed?'  ⚠ ↻':'  …'),'mine')
+ if(m.failed){b.setAttribute('role','button');b.tabIndex=0;b.onclick=()=>{m.failed=false;showMessages();drain()};b.onkeydown=e=>{if(e.key==='Enter')b.click()}}
  box.append(b)
  }
  if(atEnd)box.scrollTop=box.scrollHeight
@@ -242,37 +247,59 @@ function markRead(){
  seen[active]=Math.max(seen[active]||0,...messages().filter(m=>m.topic===active).map(m=>m.id))
  localStorage.laSeen=JSON.stringify(seen);updateBadge()
 }
+let pending=[],sending=false,activity=Date.now()
+function mergeChat(rows){
+ const known=new Map(messages().map(m=>[m.id,m]))
+ rows.forEach(m=>known.set(m.id,m))
+ const merged=[...known.values()].sort((a,b)=>a.id-b.id).slice(-80)
+ const val=JSON.stringify(merged)
+ if(localStorage.laMessages!==val){localStorage.laMessages=val;showMessages();updateBadge()}
+}
 async function poll(){
- if(!API||running||document.hidden)return
- if($('chatBox').hidden&&!localStorage.laStarted)return
+ if(!API||running||document.hidden||!localStorage.laStarted)return
  running=true
  try{
  const rows=await api({op:'history'})
- const old=localStorage.laMessages
- localStorage.laMessages=JSON.stringify(rows)
- if(old!==localStorage.laMessages){showMessages();updateBadge()}
- markRead();$('chatStatus').textContent=''
- }catch{$('chatStatus').textContent='⚠ '+T(28)}finally{running=false}
+ mergeChat(rows);markRead()
+ if(!pending.length&&$('chatStatus').textContent==='↻')$('chatStatus').textContent=''
+ }catch{if(!pending.length)$('chatStatus').textContent='↻'}finally{running=false;schedule()}
 }
-function schedule(){clearInterval(pollId);pollId=setInterval(poll,$('chatBox').hidden?20000:6500)}
-function openChat(){if(!localStorage.laActive&&!topics.length)active='';$('talk').hidden=true;$('chatBox').hidden=false;fillTopics();showMessages();markRead();poll();schedule();$('message').focus()}
+function schedule(){clearTimeout(pollId);if(!document.hidden&&localStorage.laStarted)pollId=setTimeout(poll,$('chatBox').hidden?18000:Date.now()-activity<180000?1250:6500)}
+async function drain(){
+ if(sending)return
+ sending=true
+ try{
+ while(pending.length){
+ const m=pending[0]
+ try{
+ const result=await api({op:'message',topic:m.topic,text:m.text,nonce:m.nonce})
+ pending.shift();localStorage.laStarted='1'
+ if(result&&result.id)mergeChat([result])
+ showMessages();$('chatStatus').textContent=pending.length?'…':'✓';schedule()
+ }catch{
+ m.failed=true;showMessages();$('chatStatus').textContent=T(28)+' ↻';break
+ }
+ }
+ }finally{sending=false}
+}
+function openChat(){activity=Date.now();if(!localStorage.laActive&&!topics.length)active='';$('talk').hidden=true;$('chatBox').hidden=false;fillTopics();showMessages();markRead();poll();schedule();$('message').focus()}
 function closeChat(){$('chatBox').hidden=true;$('talk').hidden=false;updateBadge();schedule()}
 function chatUI(){
  document.body.insertAdjacentHTML('beforeend','<button id="talk"><span>✉ &nbsp;'+T(21)+'</span><span id="badge"></span></button><div id="chatBox" role="dialog" aria-label="'+T(21)+'" hidden><div class="head"><div>L’Amour Cruise<small>'+T(25)+' · '+LANGS[locale]+'</small></div><button id="hideChat" aria-label="Close">×</button></div><select id="topic" aria-label="'+T(1)+'"></select><div id="messages" aria-live="polite"></div><div id="chatStatus" role="status"></div><form id="chatForm"><input id="message" autocomplete="off" required maxlength="800" placeholder="'+T(23)+'"><button id="sendChat">'+T(24)+'</button></form></div>')
  $('talk').onclick=openChat;$('hideChat').onclick=closeChat
+ $('chatStatus').onclick=()=>{if(pending.length&&pending[0].failed){pending[0].failed=false;showMessages();drain()}}
+ window.addEventListener('beforeunload',e=>{if(pending.length){e.preventDefault();e.returnValue=''}})
  $('topic').onchange=()=>{active=$('topic').value;localStorage.laActive=active;showMessages();markRead();poll()}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chatBox').hidden)closeChat()})
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){poll();markRead()}})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){activity=Date.now();poll();markRead();schedule()}})
  fillTopics();updateBadge();schedule()
  if(!API){$('sendChat').disabled=true;$('message').disabled=true;$('chatStatus').textContent=T(27)}
  $('chatForm').onsubmit=async e=>{
  e.preventDefault();let text=$('message').value.trim();if(!text||!API||$('sendChat').disabled)return
- $('sendChat').disabled=true;$('message').readOnly=true;$('chatStatus').textContent='…'
- let stamp=active+'|'+text
- if(window.lastStamp!==stamp){window.lastStamp=stamp;window.msgKey=crypto.randomUUID()}
- try{await api({op:'message',topic:active,text,nonce:window.msgKey});window.lastStamp=null;$('message').value='';localStorage.laStarted='1';$('chatStatus').textContent='✓';await poll()}
- catch{$('chatStatus').textContent=T(28)}
- finally{$('sendChat').disabled=false;$('message').readOnly=false}
+ if(pending.length>=5){$('chatStatus').textContent=T(28);return}
+ activity=Date.now();pending.push({text,topic:active,nonce:crypto.randomUUID()})
+ $('message').value='';$('chatStatus').textContent='…'
+ showMessages();$('messages').scrollTop=$('messages').scrollHeight;drain()
  }
 }
 function localize(){
