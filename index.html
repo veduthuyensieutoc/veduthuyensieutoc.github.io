@@ -178,6 +178,10 @@ async function manage(p={op:'list'}){
  try{data=await api(p);$('login').hidden=true;$('desk').hidden=false;options('product',data.trips);fields();render();if(p.op==='save')alert('Đã lưu cấu hình')}
  catch(e){alert(e.message)}
 }
+if(admin){
+ const focusOrder=new URLSearchParams(location.search).get('order')
+ if(/^LA-[A-F0-9-]{12}$/.test(focusOrder||''))$('query').value=focusOrder
+}
 $('auth').onsubmit=e=>{e.preventDefault();key=$('pass').value;$('pass').value='';manage()}
 $('product').onchange=fields;$('refresh').onclick=()=>manage()
 for(let id of ['query','filter','state'])$(id).oninput=render
