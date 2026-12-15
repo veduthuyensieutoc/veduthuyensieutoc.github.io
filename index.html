@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’Amour Cruise · Hạ Long</title>
+<link rel="stylesheet" href="style.css">
+<div id="demo">Bản thử trên trình duyệt này · Giá mẫu · Chưa gửi Telegram</div>
+<header><a href="index.html">L’Amour<small>CRUISE</small></a><a id="nav" href="admin.html">Quản lý ↗</a></header>
+<main><div id="guest" class="grid"><aside><strong>VỊNH HẠ LONG &nbsp; / &nbsp; VIỆT NAM</strong><h1>Một ngày<br><em>giữa kỳ quan</em></h1><p>Ngắm những đảo đá vôi trên vịnh hoặc ở lại đón bình minh trên du thuyền L’Amour.</p></aside>
+<section><form id="booking"><h2>Đặt vé du thuyền</h2>
+<label>Hành trình<select id="trip"></select></label>
+<div class="row"><label>Ngày khởi hành<input type="date" id="day" required></label><label>Giờ khởi hành<input readonly id="hour"></label></div>
+<div class="row"><label>Người lớn<input type="number" id="adult" value="2" min="1" max="260" required></label><label>Trẻ em<input type="number" id="child" value="0" min="0" max="260" required></label><label id="roomLabel" hidden>Số phòng<input type="number" id="rooms" value="1" min="1" required></label></div>
+<div id="detail" class="hint"></div><br>
+<div class="row"><label>Họ và tên<input id="customer" autocomplete="name" placeholder="Nguyễn Văn An" required minlength="2" maxlength="70"></label><label>Số điện thoại<input type="tel" id="phone" autocomplete="tel" placeholder="09xxxxxxxx" pattern="0[0-9]{9}" required></label></div>
+<div class="row price">Tổng dự kiến<b id="total"></b></div><button id="send" disabled>Gửi yêu cầu đặt vé →</button><p id="err" role="alert"></p><div class="hint">Nhà tàu sẽ liên hệ xác nhận. Bạn chưa cần thanh toán.</div></form><div id="receipt" hidden></div></section></div>
+<section id="login" hidden><h2>Quản lý đặt vé</h2><form id="auth"><label id="passlabel">Mật khẩu quản lý<input id="pass" type="password" autocomplete="current-password"></label><button id="enter">Đăng nhập</button></form></section>
+<section id="desk" hidden><div class="row"><h2>Quản lý chuyến tàu</h2><a href="index.html">Thoát ↗</a></div><details><summary>Giờ chạy, giá vé và sức chứa mỗi ngày</summary><form id="edit"><select id="product"></select><div class="row"><label>Giờ chạy<input type="time" id="start" required></label><label>Số chỗ / phòng<input type="number" min="0" max="260" id="cap" required></label></div><div class="row"><label>Giá người lớn / phòng (đ)<input type="number" id="fare" min="1" required></label><label id="cl">Giá trẻ em (đ)<input type="number" id="kid" min="0" required></label></div><button>Lưu cấu hình</button></form></details>
+<div class="row"><label>Tìm đơn<input id="query" placeholder="Mã, tên hoặc điện thoại"></label><label>Ngày đi<input id="filter" type="date"></label><label>Trạng thái<select id="state"><option value="">Tất cả</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đã hủy</option></select></label></div><button class="sub" id="refresh">Làm mới danh sách</button><p id="stats"></p><div id="orders"></div></section></main>
+<script src="core.js"></script><script src="config.js"></script><script src="app.js"></script></html>
