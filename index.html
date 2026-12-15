@@ -136,6 +136,13 @@ if(!admin){
  $('receipt').innerHTML='<h2>'+T(34)+'</h2><b></b><p></p><p>'+T(16)+'</p><button onclick="openChat()">'+T(21)+'</button><a class="cta" href="#ride">'+T(18)+' ↗</a><button class="sub" onclick="location.reload()">'+T(17)+'</button>'
  $('receipt').querySelector('b').textContent=o.id
  $('receipt').querySelector('p').textContent=(o.i?o.trip:T(11))+' · '+o.date+' · '+o.time+' · '+money(o.total)
+ const contact=document.createElement('div')
+ contact.style.cssText='margin:16px 0;padding:14px 16px;border-left:3px solid #b58a52;background:#f6f4ee;overflow-wrap:anywhere'
+ for(const [label,value] of [[T(7),o.name],[T(8),o.phone]]){
+  const line=document.createElement('div'),title=document.createElement('strong')
+  title.textContent=label+' · ';title.style.cssText='letter-spacing:0;font-size:14px';line.append(title,document.createTextNode(value));contact.append(line)
+ }
+ $('receipt').querySelector('b').after(contact)
  $('receipt').scrollIntoView()
  }catch(x){$('err').textContent=locale==='vi'?x.message:T(35);$('send').disabled=false}
  }
@@ -155,7 +162,8 @@ function render(){
  let el=document.createElement('article')
  el.innerHTML='<strong></strong><h3></h3><div></div><p></p>'
  el.children[0].textContent=o.id+' · '+o.status
- el.children[1].textContent=o.name+' · '+o.phone
+ el.children[1].textContent=o.name
+ const call=document.createElement('a');call.href='tel:'+o.phone;call.textContent='☎ '+o.phone;call.style.cssText='display:inline-block;font-size:19px;text-decoration:underline;white-space:nowrap';el.children[1].append(' · ',call)
  el.children[2].textContent=o.trip+' · '+o.date+' lúc '+o.time
  el.children[3].textContent=o.a+' người lớn, '+o.c+' trẻ em'+(o.i?' · '+o.qty+' phòng':'')+' · '+money(o.total)
  if(o.status!=='Đã hủy')for(let status of ['Đã xác nhận','Đã hủy']){
