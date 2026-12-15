@@ -86,11 +86,11 @@ function run(s,p,admin,id){
  return s
 }
 
-</script><script src="config.js"></script><script>
+</script><script>const API = "https://script.google.com/macros/s/AKfycbwthywVvHz3J9gNHWU21Bl-k1pA5l6ZR3GyduRl33NsXOyuV4bXkKducmmnT8RKe8QaYQ/exec"</script><script>
 
 const $=id=>document.getElementById(id),money=n=>n.toLocaleString('vi-VN')+' ₫',admin=location.pathname.endsWith('admin.html')||location.hash==='#admin'
 let trips=[],data,key='',seq=0
-$('demo').hidden=!!API
+$('demo').hidden=admin&&!!API;if(API)$('demo').textContent=T(32)
 async function api(p){
  if(API){
  const res=await fetch(API,{method:'POST',body:JSON.stringify({...p,key,lang:locale,sid:sessionId})})
@@ -288,7 +288,7 @@ function localize(){
  $('phone').placeholder='0912 345 678'
  $('phone').oninput=()=>$('phone').setCustomValidity('')
  $('booking').addEventListener('submit',e=>{const f=$('phone'),v=f.value.replace(/[ ().-]/g,'').replace(/^\+84/,'0');if(!/^0[35789]\d{8}$/.test(v)){e.preventDefault();e.stopImmediatePropagation();f.setCustomValidity(T(8)+' · Việt Nam: 0912 345 678 / +84 912 345 678');f.reportValidity()}else f.value=v},true)
- $('customer').placeholder=T(7);qs('.price').firstChild.textContent=T(9);qs('#booking .hint:last-child').textContent=API?T(16):T(32)
+ $('customer').placeholder=T(7);qs('.price').firstChild.textContent=T(9);qs('#booking .hint:last-child').textContent=API?T(16)+" · "+T(32):T(32)
  if(locale!=='vi'){
  document.title='L’Amour Cruise · '+T(0);qs('.bar .cta').textContent=T(0)+' ↗';qs('#find button').textContent=T(14)+' →'
  all('.bar nav a').forEach((a,i)=>a.textContent=T(29+i));$('demo').textContent=T(32)
